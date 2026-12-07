@@ -1,17 +1,17 @@
-# Graph Report - bulk-cogs-editor-for-woocommerce  (2026-11-17)
+# Graph Report - bulk-cogs-editor-for-woocommerce  (2026-12-07)
 
 ## Corpus Check
-- 39 files · ~104,309 words
+- 40 files · ~104,487 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 18 file(s) not represented in the graph (top: .csv 13, (none) 3, .xml 1)
 
 ## Summary
-- 574 nodes · 1223 edges · 36 communities (23 shown, 13 thin omitted)
+- 575 nodes · 1223 edges · 37 communities (23 shown, 14 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 120 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1880f2c9`
+- Built from commit: `5f515031`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -75,7 +75,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 13 thin omitted)
+## Communities (37 total, 14 thin omitted)
 
 ### Community 0 - "php-quality.py"
 Cohesion: 0.09
@@ -171,8 +171,8 @@ Nodes (5): DKBCE_Bulk_Processor, DKBCE_Retention_Processor, dkbce_load_plugin_fi
 
 ## Knowledge Gaps
 - **114 isolated node(s):** `name`, `version`, `update`, `npm_install`, `start` (+109 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 219 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 220 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

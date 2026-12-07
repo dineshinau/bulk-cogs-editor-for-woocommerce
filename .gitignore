@@ -41,3 +41,5 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

@@ -6417,6 +6417,25 @@
       "source_location": "L1"
     },
     {
+      "id": "github_issue_template_bug_report",
+      "label": "bug_report.md",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "bug_report.md",
+      "file_type": "document",
+      "frontmatter": {
+        "name": "Bug report",
+        "about": "Create a report to help us improve",
+        "title": "",
+        "labels": "",
+        "assignees": ""
+      },
+      "node_kind": "page",
+      "norm_label": "bug_report.md",
+      "source_file": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "source_location": "L1"
+    },
+    {
       "id": "src_index",
       "label": "src/index.php",
       "_origin": "ast",
@@ -21045,5 +21064,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "1880f2c93da1e186f116443b25071385ddd0eee0"
+  "built_at_commit": "5f51503178aec278d14c411c462c3668bdff9152"
 }
