@@ -3,7 +3,7 @@
  * Plugin Name: Bulk COGS Editor for WooCommerce
  * Plugin URI: https://wpbydinesh.com/bulk-edit-woocommerce-cogs/
  * Description: Bulk edit WooCommerce product costs (COGS) with presets, previews, background updates, CSV/XLSX import, history, and rollback.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Author: Dinesh Yadav
  * Author URI: https://github.com/dineshinau/
  * Text Domain: bulk-cogs-editor-for-woocommerce
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version constant.
  */
-define( 'DKBCE_VERSION', '1.3.2' );
+define( 'DKBCE_VERSION', '1.3.3' );
 
 /**
  * Plugin database schema version. Increase when table schemas change.
