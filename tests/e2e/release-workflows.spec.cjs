@@ -116,7 +116,7 @@ test( 'batches CSV validation, rejects cross-batch duplicates and invalid rows, 
 	rows.push( `${ fixtures.release_ids[0] },,12.3`, `${ fixtures.products.simple },,`, `${ fixtures.products.decimal },,-1`, `,MISSING-${ fixtures.token },5`, `${ fixtures.products.outofstock },${ prefix }-RELEASE-1,5` );
 	const id = await upload( page, [ 'id,sku,new_cogs', ...rows ].join( '\r\n' ) );
 	const data = await waitImport( page, id );
-	expect( data.status ).toBe( 'ready' ); expect( data.preview.count ).toBe( 259 ); expect( data.preview.invalid_count ).toBe( 6 );
+	expect( data.status ).toBe( 'ready' ); expect( data.preview.count ).toBe( 259 ); expect( data.preview.invalid_count ).toBe( 5 ); expect( data.preview.skipped_blank_count ).toBe( 1 );
 	expect( data.preview.rows.every( ( row ) => row.new === 12.35 ) ).toBe( true );
 	expect( fixture( 'costs', { ids: fixtures.release_ids } ) ).toEqual( before );
 	const report = await ajax( page, 'import_report', { import_id: id, results: '0' } );
@@ -124,7 +124,7 @@ test( 'batches CSV validation, rejects cross-batch duplicates and invalid rows, 
 	let download;
 	await expect.poll( async () => { download = ( await ajax( page, 'download_status', { download_id: report.body.data.download_id } ) ).body.data; return download.status; }, { timeout: 90000 } ).toBe( 'completed' );
 	const text = await ( await page.request.get( download.url ) ).text();
-	expect( text ).toContain( 'Duplicate product' ); expect( text ).toContain( 'Blank values are not imported' ); expect( text.trim().split( '\n' ) ).toHaveLength( 7 );
+	expect( text ).toContain( 'Duplicate product' ); expect( text ).toContain( 'Skipped: blank cost.' ); expect( text.trim().split( '\n' ) ).toHaveLength( 7 );
 } );
 
 test( 'reads multi-batch XLSX shared strings and sparse worksheet rows without losing products', async ( { page } ) => {

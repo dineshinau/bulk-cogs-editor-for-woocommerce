@@ -44,7 +44,7 @@ class DKBCE_Import_Store {
 				'value'          => $row['value'],
 				'sku'            => $row['sku'] ?? '',
 				'error'          => $row['error'] ?? '',
-				'result_status'  => '',
+				'result_status'  => $row['result_status'] ?? '',
 				'result_message' => '',
 				'selected'       => empty( $row['error'] ) ? 1 : 0,
 			),
@@ -53,9 +53,9 @@ class DKBCE_Import_Store {
 		if ( false === $written ) {
 			throw new RuntimeException( esc_html__( 'An import row could not be saved.', 'bulk-cogs-editor-for-woocommerce' ) );
 		}
-		if ( 0 === $type && ! empty( $row['id'] ) ) {
+		if ( 0 === $type && ! empty( $row['id'] ) && empty( $row['result_status'] ) ) {
 			// Indexed duplicate check across all batches, including retries.
-			$duplicate = $wpdb->get_var( $wpdb->prepare( 'SELECT row_no FROM %i WHERE job_id = %s AND row_type = 0 AND product_id = %d AND row_no <> %d LIMIT 1', $table, $job, $row['id'], $row['line'] ) );
+			$duplicate = $wpdb->get_var( $wpdb->prepare( "SELECT row_no FROM %i WHERE job_id = %s AND row_type = 0 AND product_id = %d AND row_no <> %d AND result_status <> 'blank' LIMIT 1", $table, $job, $row['id'], $row['line'] ) );
 			$this->check_error();
 			if ( null !== $duplicate ) {
 				// Invalidate every occurrence, not just the latest duplicate.
@@ -66,12 +66,13 @@ class DKBCE_Import_Store {
 						'selected' => 0,
 					),
 					array(
-						'job_id'     => $job,
-						'row_type'   => 0,
-						'product_id' => $row['id'],
+						'job_id'        => $job,
+						'row_type'      => 0,
+						'product_id'    => $row['id'],
+						'result_status' => '',
 					),
 					array( '%s', '%d' ),
-					array( '%s', '%d', '%d' )
+					array( '%s', '%d', '%d', '%s' )
 				);
 				if ( false === $updated ) {
 					throw new RuntimeException( esc_html__( 'Duplicate import rows could not be marked.', 'bulk-cogs-editor-for-woocommerce' ) );
@@ -110,14 +111,14 @@ class DKBCE_Import_Store {
 		$args         = array( $table );
 		$product_ids  = array();
 		foreach ( $rows as $row ) {
-			$placeholders[] = "(%s, 0, %d, %d, %s, %s, %s, '', '', %d)";
-			$args           = array_merge( $args, array( $job, $row['line'], $row['id'], $row['value'], $row['sku'], $row['error'], empty( $row['error'] ) ? 1 : 0 ) );
-			if ( $row['id'] ) {
+			$placeholders[] = "(%s, 0, %d, %d, %s, %s, %s, %s, '', %d)";
+			$args           = array_merge( $args, array( $job, $row['line'], $row['id'], $row['value'], $row['sku'], $row['error'], $row['result_status'] ?? '', empty( $row['error'] ) ? 1 : 0 ) );
+			if ( $row['id'] && empty( $row['result_status'] ) ) {
 				$product_ids[] = (int) $row['id'];
 			}
 		}
 		$placeholders = implode( ', ', $placeholders );
-		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Seven values per generated row plus the table identifier.
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Eight values per generated row plus the table identifier.
 		$query = $wpdb->prepare(
 			"REPLACE INTO %i (job_id, row_type, row_no, product_id, value, sku, error, result_status, result_message, selected) VALUES $placeholders", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only fixed placeholder tuples are interpolated.
 			$args
@@ -133,7 +134,7 @@ class DKBCE_Import_Store {
 		$placeholders = implode( ', ', array_fill( 0, count( $product_ids ), '%d' ) );
 		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder per bounded product ID plus table and job.
 		$query = $wpdb->prepare(
-			"SELECT product_id FROM %i WHERE job_id = %s AND row_type = 0 AND product_id IN ($placeholders) GROUP BY product_id HAVING COUNT(*) > 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only generated integer placeholders are interpolated.
+			"SELECT product_id FROM %i WHERE job_id = %s AND row_type = 0 AND result_status <> 'blank' AND product_id IN ($placeholders) GROUP BY product_id HAVING COUNT(*) > 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only generated integer placeholders are interpolated.
 			array_merge( array( $table, $job ), $product_ids )
 		);
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Prepared table, job, and bounded product IDs above.
@@ -145,7 +146,7 @@ class DKBCE_Import_Store {
 		$placeholders = implode( ', ', array_fill( 0, count( $duplicates ), '%d' ) );
 		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- One placeholder per duplicate ID plus table, error, and job.
 		$query = $wpdb->prepare(
-			"UPDATE %i SET error = %s, selected = 0 WHERE job_id = %s AND row_type = 0 AND product_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only generated integer placeholders are interpolated.
+			"UPDATE %i SET error = %s, selected = 0 WHERE job_id = %s AND row_type = 0 AND result_status <> 'blank' AND product_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only generated integer placeholders are interpolated.
 			array_merge( array( $table, __( 'Duplicate product in file. Remove duplicate rows and preview again.', 'bulk-cogs-editor-for-woocommerce' ), $job ), array_map( 'intval', $duplicates ) )
 		);
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Prepared update for all occurrences of the duplicate product IDs.
@@ -240,15 +241,16 @@ class DKBCE_Import_Store {
 	 * @param int    $limit Rows per request.
 	 * @param int    $offset Preview offset.
 	 * @param int    $after Cursor for snapshots and error downloads, or -1 for paging.
-	 * @param bool   $errors Read invalid rows instead.
+	 * @param bool   $errors Read validation issues instead.
+	 * @param bool   $include_blanks Include intentionally skipped rows in the validation download.
 	 * @return array
 	 */
-	public function rows( $job, $limit, $offset = 0, $after = -1, $errors = false ) {
+	public function rows( $job, $limit, $offset = 0, $after = -1, $errors = false, $include_blanks = false ) {
 		global $wpdb;
 		$table = $wpdb->prefix . 'dkbce_import_rows';
 		if ( $errors ) {
 			// Bounded error report page.
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE job_id = %s AND row_type = 0 AND error <> '' AND row_no > %d ORDER BY row_no LIMIT %d", $table, $job, max( 0, $after ), $limit ), ARRAY_A );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE job_id = %s AND row_type = 0 AND error <> '' AND ( %d = 1 OR result_status <> 'blank' ) AND row_no > %d ORDER BY row_no LIMIT %d", $table, $job, (int) $include_blanks, max( 0, $after ), $limit ), ARRAY_A );
 			$this->check_error();
 			return $rows;
 		}
@@ -273,7 +275,7 @@ class DKBCE_Import_Store {
 	public function counts( $job ) {
 		global $wpdb;
 		// Aggregate only, without loading row data.
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, COALESCE(SUM(error = '' AND selected = 1), 0) AS valid, COALESCE(SUM(error <> ''), 0) AS invalid FROM %i WHERE job_id = %s AND row_type = 0", $wpdb->prefix . 'dkbce_import_rows', $job ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, COALESCE(SUM(error = '' AND selected = 1), 0) AS valid, COALESCE(SUM(error <> '' AND result_status <> 'blank'), 0) AS invalid, COALESCE(SUM(result_status = 'blank'), 0) AS skipped_blank FROM %i WHERE job_id = %s AND row_type = 0", $wpdb->prefix . 'dkbce_import_rows', $job ), ARRAY_A );
 		$this->check_error();
 		return array_map( 'intval', $row );
 	}

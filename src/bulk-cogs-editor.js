@@ -815,14 +815,15 @@
 		renderPreview( data );
 		const errors = $( '#dkbce-csv-errors' );
 		errors.replaceChildren();
-		errors.hidden = ! data.errors.length;
-		if ( ! data.errors.length ) { return; }
+		const blanks = data.skipped_blank_count || 0;
+		errors.hidden = ! data.errors.length && ! blanks;
+		if ( errors.hidden ) { return; }
 		const explanation = document.createElement( 'p' );
-		explanation.textContent = DKBCE.csv.errors + ' ' + DKBCE.csv.invalidCount.replace( '%d', data.invalid_count || data.errors.length );
+		explanation.textContent = DKBCE.csv.validationCounts.replace( '%1$d', data.count ).replace( '%2$d', blanks ).replace( '%3$d', data.invalid_count ?? data.errors.length );
 		const report = document.createElement( 'button' );
 		report.type = 'button';
 		report.className = 'button';
-		report.textContent = DKBCE.csv.report;
+		report.textContent = DKBCE.csv.validationReport;
 		report.addEventListener( 'click', () => downloadImportReport( data.report_source, false, report ) );
 		const list = document.createElement( 'div' );
 		const groups = new Map();
@@ -841,7 +842,10 @@
 			group.appendChild( items ); list.appendChild( group );
 		} );
 
-		errors.append( explanation, historyElement( 'p', ux.fileCorrection ), report, list );
+		errors.appendChild( explanation );
+		if ( data.invalid_count > data.errors.length ) { errors.appendChild( historyElement( 'p', DKBCE.csv.truncatedErrors ) ); }
+		if ( data.errors.length ) { errors.appendChild( historyElement( 'p', ux.fileCorrection ) ); }
+		errors.append( report, list );
 	}
 
 	async function pollImport() {

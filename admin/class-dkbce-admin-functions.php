@@ -269,38 +269,39 @@ class DKBCE_Admin_Functions {
 					'downloadReady'   => __( 'Your CSV is ready. Download it below.', 'bulk-cogs-editor-for-woocommerce' ),
 				),
 				'csv'             => array(
-					'requestFailed'   => __( 'Request failed. Check the server upload limit or reload the page and try again.', 'bulk-cogs-editor-for-woocommerce' ),
-					'preparing'       => __( 'Preparing import preview in the background. You can return to this page later.', 'bulk-cogs-editor-for-woocommerce' ),
-					'readingStrings'  => __( 'Reading spreadsheet text…', 'bulk-cogs-editor-for-woocommerce' ),
+					'requestFailed'    => __( 'Request failed. Check the server upload limit or reload the page and try again.', 'bulk-cogs-editor-for-woocommerce' ),
+					'preparing'        => __( 'Preparing import preview in the background. You can return to this page later.', 'bulk-cogs-editor-for-woocommerce' ),
+					'readingStrings'   => __( 'Reading spreadsheet text…', 'bulk-cogs-editor-for-woocommerce' ),
 					/* translators: 1: rows checked, 2: estimated total rows. */
-					'progressRows'    => __( 'Rows checked: %1$s of approximately %2$s.', 'bulk-cogs-editor-for-woocommerce' ),
+					'progressRows'     => __( 'Rows checked: %1$s of approximately %2$s.', 'bulk-cogs-editor-for-woocommerce' ),
 					/* translators: %s: rows checked. */
-					'progressUnknown' => __( 'Rows checked: %s. Total is being calculated.', 'bulk-cogs-editor-for-woocommerce' ),
-					'progressLabel'   => __( 'Import preview progress', 'bulk-cogs-editor-for-woocommerce' ),
-					/* translators: %d: invalid row count. */
-					'invalidCount'    => __( 'Invalid rows: %d. Showing the first 50; download the report for all errors.', 'bulk-cogs-editor-for-woocommerce' ),
-					'retrying'        => __( 'Retrying status shortly. Reload this page if your session has expired.', 'bulk-cogs-editor-for-woocommerce' ),
-					'cancelling'      => __( 'Cancelling import preparation…', 'bulk-cogs-editor-for-woocommerce' ),
-					'confirmCancel'   => __( 'Stop preparing this import preview? Product costs have not been changed. Upload the file again to prepare a new preview.', 'bulk-cogs-editor-for-woocommerce' ),
-					'importStopped'   => __( 'Import preparation stopped or this preview was already applied. Upload again to prepare a new preview.', 'bulk-cogs-editor-for-woocommerce' ),
-					'selection'       => __( 'Only include products checked in the preview table', 'bulk-cogs-editor-for-woocommerce' ),
-					'exportHelp'      => __( 'Review the products, then download the selected CSV columns. Export does not change costs. Keep this page open until the download is ready.', 'bulk-cogs-editor-for-woocommerce' ),
-					'export'          => __( 'Create CSV', 'bulk-cogs-editor-for-woocommerce' ),
-					'previewImport'   => __( 'Validate file', 'bulk-cogs-editor-for-woocommerce' ),
-					'apply'           => __( 'Apply changes', 'bulk-cogs-editor-for-woocommerce' ),
-					'file'            => __( 'Choose a CSV or XLSX file within the WordPress upload limit.', 'bulk-cogs-editor-for-woocommerce' ),
-					'columns'         => __( 'Select Product ID or SKU to create a CSV.', 'bulk-cogs-editor-for-woocommerce' ),
-					'errors'          => __( 'Invalid rows are excluded from this preview and cannot be applied.', 'bulk-cogs-editor-for-woocommerce' ),
-					'inlineCostHelp'  => __( 'Use the pencil to change New COGS for a product. Enter 0 to clear its saved COGS. Saved edits are used when you apply the import.', 'bulk-cogs-editor-for-woocommerce' ),
-					'report'          => __( 'Download error report', 'bulk-cogs-editor-for-woocommerce' ),
-					'row'             => __( 'Row', 'bulk-cogs-editor-for-woocommerce' ),
-					'status'          => __( 'Status', 'bulk-cogs-editor-for-woocommerce' ),
-					'valid'           => __( 'Ready', 'bulk-cogs-editor-for-woocommerce' ),
-					'exporting'       => __( 'Preparing CSV… Keep this page open.', 'bulk-cogs-editor-for-woocommerce' ),
-					'downloaded'      => __( 'CSV download ready.', 'bulk-cogs-editor-for-woocommerce' ),
-					'cancelled'       => __( 'Export cancelled. No file was downloaded.', 'bulk-cogs-editor-for-woocommerce' ),
-					'downloadFailed'  => __( 'The download failed. Please try again.', 'bulk-cogs-editor-for-woocommerce' ),
-					'cancel'          => __( 'Cancel export', 'bulk-cogs-editor-for-woocommerce' ),
+					'progressUnknown'  => __( 'Rows checked: %s. Total is being calculated.', 'bulk-cogs-editor-for-woocommerce' ),
+					'progressLabel'    => __( 'Import preview progress', 'bulk-cogs-editor-for-woocommerce' ),
+					/* translators: 1: valid row count, 2: skipped blank cost count, 3: invalid row count. */
+					'validationCounts' => __( 'Valid rows: %1$d. Skipped blank costs: %2$d. Invalid rows: %3$d.', 'bulk-cogs-editor-for-woocommerce' ),
+					'validationReport' => __( 'Download validation report', 'bulk-cogs-editor-for-woocommerce' ),
+					'truncatedErrors'  => __( 'Showing the first 50 invalid rows. Download the validation report for the full list.', 'bulk-cogs-editor-for-woocommerce' ),
+					'retrying'         => __( 'Retrying status shortly. Reload this page if your session has expired.', 'bulk-cogs-editor-for-woocommerce' ),
+					'cancelling'       => __( 'Cancelling import preparation…', 'bulk-cogs-editor-for-woocommerce' ),
+					'confirmCancel'    => __( 'Stop preparing this import preview? Product costs have not been changed. Upload the file again to prepare a new preview.', 'bulk-cogs-editor-for-woocommerce' ),
+					'importStopped'    => __( 'Import preparation stopped or this preview was already applied. Upload again to prepare a new preview.', 'bulk-cogs-editor-for-woocommerce' ),
+					'selection'        => __( 'Only include products checked in the preview table', 'bulk-cogs-editor-for-woocommerce' ),
+					'exportHelp'       => __( 'Review the products, then download the selected CSV columns. Export does not change costs. Keep this page open until the download is ready.', 'bulk-cogs-editor-for-woocommerce' ),
+					'export'           => __( 'Create CSV', 'bulk-cogs-editor-for-woocommerce' ),
+					'previewImport'    => __( 'Validate file', 'bulk-cogs-editor-for-woocommerce' ),
+					'apply'            => __( 'Apply changes', 'bulk-cogs-editor-for-woocommerce' ),
+					'file'             => __( 'Choose a CSV or XLSX file within the WordPress upload limit.', 'bulk-cogs-editor-for-woocommerce' ),
+					'columns'          => __( 'Select Product ID or SKU to create a CSV.', 'bulk-cogs-editor-for-woocommerce' ),
+					'inlineCostHelp'   => __( 'Use the pencil to change New COGS for a product. Enter 0 to clear its saved COGS. Saved edits are used when you apply the import.', 'bulk-cogs-editor-for-woocommerce' ),
+					'report'           => __( 'Download error report', 'bulk-cogs-editor-for-woocommerce' ),
+					'row'              => __( 'Row', 'bulk-cogs-editor-for-woocommerce' ),
+					'status'           => __( 'Status', 'bulk-cogs-editor-for-woocommerce' ),
+					'valid'            => __( 'Ready', 'bulk-cogs-editor-for-woocommerce' ),
+					'exporting'        => __( 'Preparing CSV… Keep this page open.', 'bulk-cogs-editor-for-woocommerce' ),
+					'downloaded'       => __( 'CSV download ready.', 'bulk-cogs-editor-for-woocommerce' ),
+					'cancelled'        => __( 'Export cancelled. No file was downloaded.', 'bulk-cogs-editor-for-woocommerce' ),
+					'downloadFailed'   => __( 'The download failed. Please try again.', 'bulk-cogs-editor-for-woocommerce' ),
+					'cancel'           => __( 'Cancel export', 'bulk-cogs-editor-for-woocommerce' ),
 				),
 				'i18n'            => array(
 					'confirmTitle'        => __( 'Confirm COGS changes', 'bulk-cogs-editor-for-woocommerce' ),
@@ -1100,10 +1101,11 @@ class DKBCE_Admin_Functions {
 				$result['preview']        = $this->csv_preview_page( $preview, $id, 1, $preview['page_size'] );
 				$preview['reviewed_rows'] = $this->reviewed_rows( $result['preview']['rows'] );
 				set_transient( 'dkbce_preview_' . $id, $preview, 10 * MINUTE_IN_SECONDS );
-				$imports                            = new DKBCE_Import_Store();
-				$result['preview']['errors']        = $imports->rows( $id, 50, 0, 0, true );
-				$result['preview']['invalid_count'] = $job['counts']['invalid'];
-				$result['preview']['report_source'] = $id;
+				$imports                                  = new DKBCE_Import_Store();
+				$result['preview']['errors']              = $imports->rows( $id, 50, 0, 0, true );
+				$result['preview']['skipped_blank_count'] = $job['counts']['skipped_blank'] ?? 0;
+				$result['preview']['invalid_count']       = $job['counts']['invalid'];
+				$result['preview']['report_source']       = $id;
 			}
 		}
 		wp_send_json_success( $result );

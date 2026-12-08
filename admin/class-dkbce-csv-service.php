@@ -52,8 +52,11 @@ class DKBCE_CSV_Service {
 				continue;
 			}
 			$data = array_combine( $header, $record['fields'] );
-			$id   = trim( $data['id'] ?? '' );
-			$sku  = trim( $data['sku'] ?? '' );
+			if ( '' === trim( $data['new_cogs'] ?? $data['cogs'] ?? '' ) ) {
+				continue;
+			}
+			$id  = trim( $data['id'] ?? '' );
+			$sku = trim( $data['sku'] ?? '' );
 			if ( '' !== $id ) {
 				if ( preg_match( '/\A[1-9][0-9]*\z/', $id ) && (string) absint( $id ) === $id ) {
 					$product_ids[] = (int) $id;
@@ -101,11 +104,17 @@ class DKBCE_CSV_Service {
 			$row['error'] = __( 'The number of fields does not match the header.', 'bulk-cogs-editor-for-woocommerce' );
 			return $row;
 		}
-		$value_column   = in_array( 'new_cogs', $header, true ) ? 'new_cogs' : 'cogs';
-		$data           = array_combine( $header, $fields );
-		$id             = trim( $data['id'] ?? '' );
-		$row['sku']     = trim( $data['sku'] ?? '' );
-		$row['value']   = trim( $data[ $value_column ] );
+		$value_column = in_array( 'new_cogs', $header, true ) ? 'new_cogs' : 'cogs';
+		$data         = array_combine( $header, $fields );
+		$id           = trim( $data['id'] ?? '' );
+		$row['sku']   = trim( $data['sku'] ?? '' );
+		$row['value'] = trim( $data[ $value_column ] );
+		if ( '' === $row['value'] ) {
+			$row['id']            = preg_match( '/\A[1-9][0-9]*\z/', $id ) && (string) absint( $id ) === $id ? absint( $id ) : 0;
+			$row['result_status'] = 'blank';
+			$row['error']         = __( 'Skipped: blank cost.', 'bulk-cogs-editor-for-woocommerce' );
+			return $row;
+		}
 		$sku_candidates = $this->sku_candidates( $row['sku'] );
 		$product        = false;
 		if ( '' !== $id ) {
@@ -129,8 +138,8 @@ class DKBCE_CSV_Service {
 				? wc_format_decimal( $row['value'], $precision, false )
 				: '';
 			$action    = $service->validate_action( 'set', $rounded, $precision );
-			if ( '' === $row['value'] || '' === $rounded || is_wp_error( $action ) ) {
-				$row['error'] = __( 'Enter a non-negative decimal COGS value. Blank values are not imported.', 'bulk-cogs-editor-for-woocommerce' );
+			if ( '' === $rounded || is_wp_error( $action ) ) {
+				$row['error'] = __( 'Enter a non-negative decimal COGS value.', 'bulk-cogs-editor-for-woocommerce' );
 			} else {
 				// Round imported amounts to the store's configured currency precision.
 				$row['value'] = wc_format_decimal( $action['value'], false, true );

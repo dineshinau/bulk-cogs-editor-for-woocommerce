@@ -1,8 +1,8 @@
 {
   "admin/class-dkbce-admin-functions.php": {
-    "mtime": 1795681278.6085677,
-    "seen": 1796674486.825967,
-    "ast_hash": "c1842f0b2bdf2ae85d389e55e0fd20d5",
+    "mtime": 1796739585.2188652,
+    "seen": 1796739669.582424,
+    "ast_hash": "ee6874473217109c975683cff83fb9b7",
     "semantic_hash": ""
   },
   "admin/class-dkbce-admin-hooks.php": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "admin/class-dkbce-csv-service.php": {
-    "mtime": 1793093040.4477022,
-    "seen": 1793111199.7867823,
-    "ast_hash": "20969bdef81d387d921ae3b9b87d124a",
+    "mtime": 1796739579.2810133,
+    "seen": 1796739669.5824425,
+    "ast_hash": "61bfd076b6a66cc67627e8219d17cddd",
     "semantic_hash": ""
   },
   "admin/class-dkbce-database-installer.php": {
@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "admin/class-dkbce-download-processor.php": {
-    "mtime": 1794436779.112789,
-    "seen": 1794514395.982081,
-    "ast_hash": "b16bfe7fd1a0545b291c3658b4df019d",
+    "mtime": 1796739519.4785583,
+    "seen": 1796739669.5824459,
+    "ast_hash": "d6b1fe5b7676b9267ff8111ad8c7af20",
     "semantic_hash": ""
   },
   "admin/class-dkbce-history-controller.php": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "admin/class-dkbce-import-store.php": {
-    "mtime": 1794902417.9660132,
-    "seen": 1794902912.198782,
-    "ast_hash": "61407c8420932d88ade13735e08bd217",
+    "mtime": 1796739579.4016902,
+    "seen": 1796739669.5824554,
+    "ast_hash": "c03088c991e2d9ea84cf9353fcc27b67",
     "semantic_hash": ""
   },
   "admin/class-dkbce-operation-store.php": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "src/bulk-cogs-editor.js": {
-    "mtime": 1795681278.6238813,
-    "seen": 1796674486.8260636,
-    "ast_hash": "4d48f68328a663bd99756b67abf267f0",
+    "mtime": 1796739556.859473,
+    "seen": 1796739669.5825086,
+    "ast_hash": "69e52c25bc6e43748fd296bc6a4c0c32",
     "semantic_hash": ""
   },
   "src/index.php": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/release-workflows.spec.cjs": {
-    "mtime": 1794436779.263975,
-    "seen": 1794514395.98212,
-    "ast_hash": "52909a0c4bc64738779e6ca41d158677",
+    "mtime": 1796739556.8610985,
+    "seen": 1796739669.5825243,
+    "ast_hash": "3c2043f9662d26170ef0b64d05545b9e",
     "semantic_hash": ""
   },
   "webpack.config.js": {
