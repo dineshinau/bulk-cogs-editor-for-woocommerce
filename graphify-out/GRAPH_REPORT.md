@@ -1,17 +1,17 @@
-# Graph Report - bulk-cogs-editor-for-woocommerce  (2026-12-07)
+# Graph Report - bulk-cogs-editor-for-woocommerce  (2026-12-08)
 
 ## Corpus Check
-- 40 files · ~104,487 words
+- 62 files · ~111,027 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 18 file(s) not represented in the graph (top: .csv 13, (none) 3, .xml 1)
+- Unclassified: 35 file(s) not represented in the graph (top: .log 17, .csv 13, (none) 3)
 
 ## Summary
-- 575 nodes · 1223 edges · 37 communities (23 shown, 14 thin omitted)
+- 587 nodes · 1235 edges · 37 communities (23 shown, 14 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 120 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5f515031`
+- Built from commit: `ad98282a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,9 +42,9 @@
 - History and rollback
 - Features
 - Saved filter presets
-- Background processing and recovery
+- DKBCE_History_Controller
 - v1.3.1.spec.cjs
-- DKBCE_Range_Query_Profiler
+- Bulk COGS Editor 1.3.3 release QA audit
 - DKBCE_Bulk_Processor
 - DKBCE_Operation_Store
 
@@ -98,12 +98,8 @@ Cohesion: 0.06
 Nodes (34): dependencies, @woocommerce/dependency-extraction-webpack-plugin, @wordpress/scripts, devDependencies, @playwright/cli, @playwright/test, name, scripts (+26 more)
 
 ### Community 11 - "DKBCE_COGS_Service"
-Cohesion: 0.09
-Nodes (3): DKBCE_Admin_Hooks, DKBCE_COGS_Service, DKBCE_Health_Notice
-
-### Community 12 - "DKBCE_Admin_Functions"
-Cohesion: 0.09
-Nodes (3): DKBCE_Admin_Functions, DKBCE_Download_Processor, DKBCE_Preset_Store
+Cohesion: 0.08
+Nodes (3): DKBCE_COGS_Service, DKBCE_Health_Notice, DKBCE_Range_Query_Profiler
 
 ### Community 13 - "Frequently asked questions"
 Cohesion: 0.18
@@ -114,8 +110,8 @@ Cohesion: 0.18
 Nodes (10): ref_node_crypto, { chromium }, crypto, { execFileSync }, fixtureScript, fs, os, path (+2 more)
 
 ### Community 15 - "DKBCE_History_Store"
-Cohesion: 0.11
-Nodes (3): DKBCE_Database_Installer, DKBCE_History_Controller, DKBCE_History_Store
+Cohesion: 0.13
+Nodes (3): DKBCE_Database_Installer, DKBCE_History_Store, DKBCE_Preset_Store
 
 ### Community 16 - "global-teardown.cjs"
 Cohesion: 0.29
@@ -130,8 +126,8 @@ Cohesion: 0.29
 Nodes (6): ref_node_os, ref_node_path, { defineConfig }, os, path, stateDirectory
 
 ### Community 23 - "Bulk COGS Editor for WooCommerce"
-Cohesion: 0.20
-Nodes (9): 1. Bulk edit overview, 29. Configure history and rollback settings, 2. Enable WooCommerce Cost of Goods Sold, 30. Confirm force clearing a stuck operation, Bulk COGS Editor for WooCommerce, Contents, Development and support, Requirements and installation (+1 more)
+Cohesion: 0.17
+Nodes (12): 1. Bulk edit overview, 29. Configure history and rollback settings, 2. Enable WooCommerce Cost of Goods Sold, 30. Confirm force clearing a stuck operation, Background processing and recovery, Bulk COGS Editor for WooCommerce, Contents, Development and support (+4 more)
 
 ### Community 24 - "Bulk editing workflow"
 Cohesion: 0.22
@@ -157,32 +153,36 @@ Nodes (7): Edit individual New COGS values, Features, Find the products you need
 Cohesion: 0.40
 Nodes (5): 25. Manage saved filter presets, 26. Edit a preset, 27. Confirm deleting one preset, 28. Confirm bulk deletion of presets, Saved filter presets
 
-### Community 30 - "Background processing and recovery"
-Cohesion: 0.67
-Nodes (3): Background processing and recovery, Optional WP-CLI runner, Performance
+### Community 30 - "DKBCE_History_Controller"
+Cohesion: 0.13
+Nodes (3): DKBCE_Admin_Hooks, DKBCE_History_Controller, DKBCE_Retention_Processor
 
 ### Community 32 - "v1.3.1.spec.cjs"
 Cohesion: 0.17
 Nodes (16): ajax(), directory, edit(), { execFileSync }, find(), fixtureCode(), fs, os (+8 more)
 
+### Community 33 - "Bulk COGS Editor 1.3.3 release QA audit"
+Cohesion: 0.15
+Nodes (11): Blank costs appear in validation errors despite the documented skip workflow, Browser suite results, Bulk COGS Editor 1.3.3 release QA audit, Commands, Coverage matrix, Environment and scope, Findings, Fixture teardown (+3 more)
+
 ### Community 135 - "DKBCE_Bulk_Processor"
-Cohesion: 0.11
-Nodes (5): DKBCE_Bulk_Processor, DKBCE_Retention_Processor, dkbce_load_plugin_files(), dkbce_maybe_upgrade_database(), dkbce_wc_log()
+Cohesion: 0.16
+Nodes (4): DKBCE_Bulk_Processor, dkbce_load_plugin_files(), dkbce_maybe_upgrade_database(), dkbce_wc_log()
 
 ## Knowledge Gaps
-- **114 isolated node(s):** `name`, `version`, `update`, `npm_install`, `start` (+109 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 220 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **123 isolated node(s):** `name`, `version`, `update`, `npm_install`, `start` (+118 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 229 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `DKBCE_Admin_Functions` connect `DKBCE_Admin_Functions` to `DKBCE_CSV_Service`, `DKBCE_COGS_Service`, `DKBCE_History_Store`?**
-  _High betweenness centrality (0.064) - this node is a cross-community bridge._
-- **Why does `DKBCE_COGS_Service` connect `DKBCE_COGS_Service` to `DKBCE_Range_Query_Profiler`, `DKBCE_Import_Store`, `DKBCE_Bulk_Processor`, `DKBCE_Admin_Functions`, `DKBCE_History_Store`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
-- **Why does `DKBCE_Operation_Store` connect `DKBCE_Operation_Store` to `DKBCE_Import_Store`, `DKBCE_Bulk_Processor`, `DKBCE_COGS_Service`, `DKBCE_Admin_Functions`, `DKBCE_History_Store`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `DKBCE_Admin_Functions` connect `DKBCE_Admin_Functions` to `DKBCE_CSV_Service`, `DKBCE_COGS_Service`, `DKBCE_History_Controller`, `DKBCE_History_Store`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `DKBCE_COGS_Service` connect `DKBCE_COGS_Service` to `DKBCE_Admin_Functions`, `DKBCE_History_Controller`, `DKBCE_Import_Store`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+- **Why does `DKBCE_Operation_Store` connect `DKBCE_Operation_Store` to `DKBCE_Import_Store`, `DKBCE_COGS_Service`, `DKBCE_Admin_Functions`, `DKBCE_History_Store`, `DKBCE_History_Controller`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `DKBCE_Admin_Functions` (e.g. with `.__construct()` and `.ajax_history_detail()`) actually correct?**
   _`DKBCE_Admin_Functions` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 15 inferred relationships involving `DKBCE_Operation_Store` (e.g. with `.get_instance()` and `.cleanup()`) actually correct?**
