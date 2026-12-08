@@ -1,0 +1,6 @@
+{"key":"before","value":{"products":[{"id":10,"sku":"00008801","cogs":17,"price":"40"},{"id":11,"sku":"00008802","cogs":15,"price":"40"},{"id":12,"sku":"00008803","cogs":20,"price":"40"}],"runtime":["7.4.33","6.7","10.3.0","1.3.3",false]}}
+{"key":"on csv after return","value":"Cancel preparation"}
+{"key":"escape kept job","value":"pending"}
+{"key":"after cancellation","value":{"job":{"operation_id":"d621d0e2-4028-4738-a783-7cecc63b3c1c","action":"import_preview","status":"cancelled","processed":0,"total":0},"products":[{"id":10,"sku":"00008801","cogs":17,"price":"40"},{"id":11,"sku":"00008802","cogs":15,"price":"40"},{"id":12,"sku":"00008803","cogs":20,"price":"40"}],"runtime":["7.4.33","6.7","10.3.0","1.3.3",false]}}
+{"key":"admin presets","value":{"tab":"true","panel":true}}
+{"key":"admin settings","value":{"tab":"false","panel":false}}

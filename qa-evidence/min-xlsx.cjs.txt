@@ -1,0 +1,25 @@
+const {chromium}=require(process.cwd()+'/node_modules/@playwright/test');
+const fs=require('fs'),{execFileSync}=require('child_process'),assert=require('assert/strict');
+const dir='/tmp/releaseqa8/min/',site='http://127.0.0.1:18739';
+const cli=(...args)=>JSON.parse(execFileSync(dir+'wp',['eval-file','/tmp/releaseqa8/min-probe.php',...args],{encoding:'utf8'}).trim().split('\n').at(-1));
+async function main(){
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+ const page=await browser.newPage(); await page.route('**/*',r=>new URL(r.request().url()).origin===site?r.continue():r.abort());
+ await page.goto(site+'/wp-login.php');await page.locator('#user_login').fill('admin');await page.locator('#user_pass').fill(fs.readFileSync(dir+'pw','utf8').trim());await page.locator('#wp-submit').click();
+ await page.goto(site+'/wp-admin/edit.php?post_type=product&page=bulk-cogs-editor&tab=csv');await page.locator('#dkbce-csv-file').waitFor({state:'attached'});
+ const ajax=async(action,values)=>{const data=await page.evaluate(async({action,values})=>{const f=new FormData();f.append('action','dkbce_'+action);f.append('nonce',DKBCE.nonce);function put(k,v){if(Array.isArray(v)){v.forEach(x=>put(k+'[]',x));}else if(typeof v==='object'){Object.entries(v).forEach(([n,x])=>put(k+'['+n+']',x));}else f.append(k,String(v));}Object.entries(values).forEach(([n,x])=>put(n,x));const res=await fetch(DKBCE.ajaxUrl,{method:'POST',body:f});return res.json()},{action,values});if(!data.success)throw Error(action+' '+JSON.stringify(data.data));return data.data;};
+ const log=(key,v)=>{console.log(JSON.stringify({key,value:v}));return v;};
+ const before=log('before',cli('read')); const ids=before.products.map(x=>x.id);
+ const cfg=await page.evaluate(()=>({url:DKBCE.ajaxUrl,nonce:DKBCE.nonce}));
+ const response=await page.request.post(cfg.url,{multipart:{action:'dkbce_csv_preview',nonce:cfg.nonce,mode:'import',import_file:{name:'mixed.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:fs.readFileSync('/tmp/releaseqa8/mixed.xlsx')}}});
+ const body=await response.json();if(!body.success)throw Error(JSON.stringify(body)); const id=body.data.import_id;
+ log('prepare',cli('drive',id));const ready=await ajax('import_status',{import_id:id});log('ready',{status:ready.status,message:ready.message,valid:ready.preview?.count,invalid:ready.preview?.invalid_count,rows:ready.preview?.rows.map(r=>[r.id,r.sku,r.new])});assert.equal(ready.preview.count,2);
+ async function report(results){const job=await ajax('import_report',{import_id:id,results});cli('drive',job.download_id);const file=await ajax('download_status',{download_id:job.download_id});const csv=await(await page.request.get(file.url)).text();log('report '+results,csv);return csv;}
+ await report('0');assert.deepEqual(cli('read').products,before.products);
+ const a=await ajax('apply',{preview_id:ready.preview.preview_id,selected_only:'1',selection_mode:'all_except',excluded_ids:'[]',confirmed_count:2,rollback_mode:'keep'});
+ const updated=log('apply',cli('drive',a.operation_id,'fault'));assert.deepEqual(updated.products.map(p=>p.cogs),[17.25,15,20]);await report('1');
+ const review=await ajax('history_detail',{operation_id:a.operation_id,review:'1'});const rb=await ajax('rollback',{operation_id:a.operation_id,review_token:review.review_token,confirmed:'1'});const restored=log('restored',cli('drive',rb.operation_id));assert.deepEqual(restored.products,before.products);
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});

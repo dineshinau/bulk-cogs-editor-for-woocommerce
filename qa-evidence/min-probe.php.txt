@@ -1,0 +1,25 @@
+<?php
+if (DB_NAME!=='minqa'||site_url()!=='http://127.0.0.1:18739'||DKBCE_VERSION!=='1.3.3')throw new Exception('Target mismatch');
+wp_set_current_user(1);
+$mode=$args[0];$dir='/tmp/releaseqa8/min/';
+if ($mode==='seed'){
+ if(file_exists($dir.'ids.json'))throw new Exception('Already seeded');
+ $ids=[];
+ foreach(['00008801'=>10.0,'00008802'=>15.0,'00008803'=>20.0] as $sku=>$cost){
+  $p=new WC_Product_Simple();$p->set_name('Release minimum '.$sku);$p->set_sku($sku);$p->set_regular_price('40');$p->set_cogs_value($cost);$p->set_status('publish');$ids[]=$p->save();
+ }
+ file_put_contents($dir.'ids.json',json_encode($ids));
+}
+$ids=json_decode(file_get_contents($dir.'ids.json'),true);
+if($mode==='drive'){
+ $id=$args[1];$s=new DKBCE_Operation_Store();$state=$s->get($id,true);if(!$state||(int)$state['user_id']!==1)throw new Exception('Unknown operation');
+ if(isset($args[2])&&$args[2]==='fault'){
+ add_action('woocommerce_before_product_object_save',function($p)use($ids){if($p->get_id()===$ids[1])throw new RuntimeException('QA synthetic pre-save failure');});
+ }
+ $p=new DKBCE_Bulk_Processor($s,new DKBCE_COGS_Service());
+ for($i=0;$i<15&&in_array($state['status'],['pending','processing'],true);++$i){if($state['action']==='server_download'){(new DKBCE_Download_Processor())->process($id);}else{$p->process_operation($id);}$state=$s->get($id,true);}
+ $out['job']=array_intersect_key($state,array_flip(['operation_id','action','status','processed','total','succeeded','skipped','failed','errors']));
+}
+foreach($ids as $pid){$p=wc_get_product($pid);$out['products'][]=['id'=>$pid,'sku'=>$p->get_sku(),'cogs'=>$p->get_cogs_value(),'price'=>$p->get_price()];}
+$out['runtime']=[PHP_VERSION,get_bloginfo('version'),WC_VERSION,DKBCE_VERSION,\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()];
+echo wp_json_encode($out).PHP_EOL;

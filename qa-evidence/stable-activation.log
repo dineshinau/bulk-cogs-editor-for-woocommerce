@@ -1,0 +1,10 @@
+Success: Generated 'wp-config.php' file.
+Success: Added the constant 'DISABLE_WP_CRON' to the 'wp-config.php' file with the raw value 'true'.
+Success: Added the constant 'WP_HTTP_BLOCK_EXTERNAL' to the 'wp-config.php' file with the raw value 'true'.
+Success: WordPress installed successfully.
+Plugin 'woocommerce' activated.
+Success: Activated 1 of 1 plugins.
+Success: Updated 'woocommerce_feature_cost_of_goods_sold_enabled' option.
+Plugin 'bulk-cogs-editor-for-woocommerce' activated.
+Success: Activated 1 of 1 plugins.
+["http:\/\/127.0.0.1:18740","stableqa","1.3.3","8.4.28","7.1.5","11.3.1","8.0.46-0ubuntu0.24.04.6"]

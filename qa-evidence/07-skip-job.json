@@ -1,0 +1,1 @@
+{"operation_id":"ad1c00d1-2e3d-4678-b976-8759327f8eed","created_at":1796675377,"completed_at":1796675380,"total":2,"processed":2,"succeeded":1,"skipped":1,"failed":0,"action":"rollback","rollback_policy":"skip_changed","status":"completed","batch_size":50}

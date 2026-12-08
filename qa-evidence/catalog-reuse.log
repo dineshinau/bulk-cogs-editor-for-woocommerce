@@ -1,0 +1,10 @@
+{"key":"before","value":{"products":[{"id":10,"sku":"00008801","cogs":22,"price":"40"},{"id":11,"sku":"00008802","cogs":15,"price":"40"},{"id":12,"sku":"00008803","cogs":20,"price":"40"}],"runtime":["7.4.33","6.7","10.3.0","1.3.3",false]}}
+{"key":"catalog before","value":{"ids":[17,276],"total":260,"costs":{"15":260},"prices":{"40":260}}}
+{"key":"page 2","value":100}
+{"key":"page 3","value":100}
+{"key":"confirmation","value":"Increase · $5.00. Selected products and variations: 260."}
+{"key":"job","value":{"elapsed_ms":44431,"requests":["pending","created"],"job":{"operation_id":"884c29be-2882-43ca-8db4-359b3ecae080","total":260,"processed":260,"succeeded":260,"skipped":0,"failed":0,"action":"increase_fixed","status":"completed","errors":[]}}}
+{"key":"catalog after","value":{"ids":[17,276],"total":260,"costs":{"20":260},"prices":{"40":260}}}
+{"key":"reused","value":{"selection":"260 selected across all pages","context":"Using the completed operation’s selection with current costs. Edit filters to narrow it, or use Reset filters to start a new selection."}}
+{"key":"rollback","value":{"operation_id":"b3cb7587-868d-49aa-bed3-1e11843d5b6e","total":260,"processed":260,"succeeded":260,"skipped":0,"failed":0,"action":"rollback","status":"completed","errors":[]}}
+{"key":"catalog restored","value":{"ids":[17,276],"total":260,"costs":{"15":260},"prices":{"40":260}}}

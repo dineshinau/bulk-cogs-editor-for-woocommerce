@@ -1,0 +1,48 @@
+bulk-cogs-editor.spec.cjs >> confirms apply, processes selected disposable product, and rejects replay
+Test timeout of 90000ms exceeded.
+
+release-workflows.spec.cjs >> Cancel preparation requires confirmation, Escape keeps running, and tabs remain accessible
+Error: expect(locator).toBeVisible() failed
+
+Locator:  locator('#dkbce-import-progress button')
+Expected: visible
+Received: hidden
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeVisible" locator('#dkbce-import-progress button') with timeout 5000ms
+  - waiting for locator('#dkbce-import-progress button')
+    13 × locator resolved to <button type="button" class="button">Cancel preparation</button>
+       - unexpected value "hidden"
+
+
+release-workflows.spec.cjs >> UI continues Apply beyond 250 reviewed products, reuses changed-cost selection, and rolls back all
+Test timeout of 600000ms exceeded.
+
+v1.3.1.spec.cjs >> 1.3.1 cached health notice dismisses for one hour per user
+Error: expect(locator).toContainText(expected) failed
+
+Locator: locator('#dkbce-health-notice')
+Expected substring: "Counts refresh hourly"
+Received string:    "2 products and variations are missing COGS values. Review in Bulk COGS Editor Counts refresh automatically every hour. Dismiss this notice to hide it for one hour. Refresh now Dismiss this notice."
+Timeout: 5000ms
+
+Call log:
+  - Expect "toContainText" locator('#dkbce-health-notice') with timeout 5000ms
+  - waiting for locator('#dkbce-health-notice')
+    14 × locator resolved to <div id="dkbce-health-notice" class="notice notice-warning is-dismissible">…</div>
+       - unexpected value "2 products and variations are missing COGS values. Review in Bulk COGS Editor Counts refresh automatically every hour. Dismiss this notice to hide it for one hour. Refresh now Dismiss this notice."
+
+
+bulk-cogs-editor-confirms--cdb16--product-and-rejects-replay — selected snapshot lines
+- button "Bulk edit" [pressed] [cursor=pointer]
+- button "Review changes" [disabled]
+- strong: 0 selected across all pages
+
+release-workflows-Cancel-p-4ca24--and-tabs-remain-accessible — selected snapshot lines
+- button "Bulk edit" [pressed]
+- button "Import / export"
+
+260-product test — snapshot lines
+- button "Review changes" [disabled]
+- strong: 0 selected across all pages

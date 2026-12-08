@@ -1,0 +1,34 @@
+<?php
+if (site_url()!=='http://127.0.0.1:18739'||DB_NAME!=='releaseqa'||DKBCE_VERSION!=='1.3.3')throw new Exception('wrong target');
+wp_set_current_user(1);
+$dir='/tmp/dkbce-qa-ad98282/fresh/';
+[$mode,$run]=$args;
+if($mode==='seed'){
+ $ids=[];for($i=0;$i<120;$i++){ $p=new WC_Product_Simple();$p->set_name("Worker QA $i");$p->set_status('publish');$p->set_regular_price('30');$p->set_cogs_value(10);$ids[]=$p->save();}
+ file_put_contents($dir.'products.json',json_encode($ids));echo count($ids);return;
+}
+$ids=json_decode(file_get_contents($dir.'products.json'),true);
+class QA_Outcome_Store extends DKBCE_Operation_Store {
+ public $seen=0;public $scenario='';
+ public function save_outcome($id,$pid,$outcome){
+  parent::save_outcome($id,$pid,$outcome);++$this->seen;
+  if($this->scenario==='interrupt'&&$this->seen===53)throw new RuntimeException('QA interrupt after durable outcome 53');
+  if($this->scenario==='cancel'&&$this->seen===12){$this->request_cancellation($id);usleep(1100000);}
+ }
+}
+$s=new QA_Outcome_Store();$p=new DKBCE_Bulk_Processor($s,new DKBCE_COGS_Service());$statefile=$dir.$run.'.json';
+if($mode==='start'){
+ $id=wp_generate_uuid4();$op=['action'=>'increase_percent','value'=>'10'];
+ $state=['operation_id'=>$id,'user_id'=>1,'created_at'=>time(),'requested_at'=>time(),'rollback_mode'=>'keep','started_at'=>0,'completed_at'=>0,'total'=>120,'processed'=>0,'succeeded'=>0,'skipped'=>0,'failed'=>0,'action'=>$op['action'],'operation'=>$op,'value'=>'10','filters'=>[],'status'=>'pending','stage'=>'processing','snapshot_chunks'=>3,'processed_chunks'=>0,'counted_chunk_results'=>0,'batch_size'=>50,'cancel_requested'=>false,'errors'=>[],'error_summary'=>''];
+ foreach(array_chunk($ids,50) as $i=>$chunk)$s->save_chunk($id,$i+1,$chunk);
+ $s->save($state);file_put_contents($statefile,json_encode($id));$s->scenario=$run;
+}else{$id=json_decode(file_get_contents($statefile));}
+$t=microtime(true);$error=null;$durations=[];
+for($i=0;$i<20;$i++){
+ $t0=microtime(true);try{$p->process_operation($id);}catch(RuntimeException $e){$error=$e->getMessage();if($error!=='QA interrupt after durable outcome 53')throw $e;}
+ $durations[]=round(microtime(true)-$t0,4);
+ $state=$s->get($id,true);if($error||in_array($state['status'],['cancelled','failed','completed','completed_with_errors'],true))break;
+}
+$out=['op'=>$id,'mode'=>$mode,'run'=>$run,'worker_seconds'=>$durations,'wall_seconds'=>round(microtime(true)-$t,4),'error'=>$error,'state'=>array_intersect_key($state,array_flip(['status','processed','succeeded','skipped','failed','total','processed_chunks','batch_size'])),'products'=>[]];
+foreach($ids as $pid){$prod=wc_get_product($pid);$out['products'][$pid]=[$prod->get_cogs_value(),$prod->get_price()];}
+echo wp_json_encode($out).PHP_EOL;

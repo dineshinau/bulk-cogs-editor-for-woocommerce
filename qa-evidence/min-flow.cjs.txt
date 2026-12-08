@@ -1,0 +1,23 @@
+const {chromium}=require(process.cwd()+'/node_modules/@playwright/test');
+const fs=require('fs'),{execFileSync}=require('child_process'),assert=require('assert/strict');
+const dir='/tmp/releaseqa8/min/',site='http://127.0.0.1:18739';
+const cli=(...args)=>JSON.parse(execFileSync(dir+'wp',['eval-file','/tmp/releaseqa8/min-probe.php',...args],{encoding:'utf8'}).trim().split('\n').at(-1));
+async function main(){
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+ const page=await browser.newPage(); await page.route('**/*',r=>new URL(r.request().url()).origin===site?r.continue():r.abort());
+ await page.goto(site+'/wp-login.php');await page.locator('#user_login').fill('admin');await page.locator('#user_pass').fill(fs.readFileSync(dir+'pw','utf8').trim());await page.locator('#wp-submit').click();
+ await page.goto(site+'/wp-admin/edit.php?post_type=product&page=bulk-cogs-editor');await page.locator('#dkbce-get-products').waitFor();
+ const ajax=async(action,values)=>{const data=await page.evaluate(async({action,values})=>{const f=new FormData();f.append('action','dkbce_'+action);f.append('nonce',DKBCE.nonce);function put(k,v){if(Array.isArray(v)){v.forEach(x=>put(k+'[]',x));}else if(typeof v==='object'){Object.entries(v).forEach(([n,x])=>put(k+'['+n+']',x));}else f.append(k,String(v));}Object.entries(values).forEach(([n,x])=>put(n,x));const res=await fetch(DKBCE.ajaxUrl,{method:'POST',body:f});return res.json()},{action,values});if(!data.success)throw Error(action+' '+JSON.stringify(data.data));return data.data;};
+ const log=(key,v)=>{console.log(JSON.stringify({key,value:v}));return v;};
+ const before=log('before',cli('read')); const ids=before.products.map(x=>x.id);
+ const pr=await ajax('preview',{filters:{search:'Release minimum'},action_type:'increase_percent',action_value:'10',page_size:'20'});log('preview',pr.rows.map(r=>[r.id,r.current,r.new]));
+ assert.deepEqual(cli('read').products,before.products);
+ const a=await ajax('apply',{preview_id:pr.preview_id,selected_only:'1',selected_ids:ids.slice(0,2),confirmed_count:2,rollback_mode:'keep'});
+ const done=log('apply',cli('drive',a.operation_id));assert.deepEqual(done.products.map(p=>p.cogs),[11,16.5,20]);
+ async function rollback(fault){const review=await ajax('history_detail',{operation_id:a.operation_id,review:'1'});log('review',review.rows.map(p=>[p.id,p.current,p.new,p.status]));const rb=await ajax('rollback',{operation_id:a.operation_id,review_token:review.review_token,confirmed:'1'});return log(fault?'partial rollback':'retry rollback',cli('drive',rb.operation_id,...(fault?['fault']:[])));}
+ const failed=await rollback(true);assert.equal(failed.job.failed,1);assert.deepEqual(failed.products.map(p=>p.cogs),[10,16.5,20]);
+ const retry=await rollback(false);assert.equal(retry.job.succeeded,1);assert.deepEqual(retry.products,before.products);
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});
