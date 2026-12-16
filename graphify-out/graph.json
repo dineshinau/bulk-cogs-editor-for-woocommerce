@@ -56,19 +56,6 @@
       "source_location": "L13"
     },
     {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler",
-      "label": "DKBCE_Range_Query_Profiler",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": "dkbce_range_query_profiler",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L18"
-    },
-    {
       "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions",
       "label": "DKBCE_Admin_Functions",
       "_callable": true,
@@ -95,6 +82,32 @@
       "source_location": "L13"
     },
     {
+      "id": "admin_class_dkbce_preset_store_dkbce_preset_store",
+      "label": "DKBCE_Preset_Store",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": "dkbce_preset_store",
+      "source_file": "admin/class-dkbce-preset-store.php",
+      "source_location": "L13"
+    },
+    {
+      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks",
+      "label": "DKBCE_Admin_Hooks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": "dkbce_admin_hooks",
+      "source_file": "admin/class-dkbce-admin-hooks.php",
+      "source_location": "L13"
+    },
+    {
       "id": "admin_class_dkbce_bulk_processor_dkbce_bulk_processor",
       "label": "DKBCE_Bulk_Processor",
       "_callable": true,
@@ -105,6 +118,19 @@
       "file_type": "code",
       "norm_label": "dkbce_bulk_processor",
       "source_file": "admin/class-dkbce-bulk-processor.php",
+      "source_location": "L13"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor",
+      "label": "DKBCE_Retention_Processor",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": "dkbce_retention_processor",
+      "source_file": "admin/class-dkbce-retention-processor.php",
       "source_location": "L13"
     },
     {
@@ -121,6 +147,19 @@
       "source_location": "L13"
     },
     {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller",
+      "label": "DKBCE_History_Controller",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": "dkbce_history_controller",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L13"
+    },
+    {
       "id": "admin_class_dkbce_history_store_dkbce_history_store",
       "label": "DKBCE_History_Store",
       "_callable": true,
@@ -131,19 +170,6 @@
       "file_type": "code",
       "norm_label": "dkbce_history_store",
       "source_file": "admin/class-dkbce-history-store.php",
-      "source_location": "L13"
-    },
-    {
-      "id": "admin_class_dkbce_preset_store_dkbce_preset_store",
-      "label": "DKBCE_Preset_Store",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "DKBCE_History_Store",
-      "file_type": "code",
-      "norm_label": "dkbce_preset_store",
-      "source_file": "admin/class-dkbce-preset-store.php",
       "source_location": "L13"
     },
     {
@@ -173,43 +199,17 @@
       "source_location": "L17"
     },
     {
-      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks",
-      "label": "DKBCE_Admin_Hooks",
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler",
+      "label": "DKBCE_Range_Query_Profiler",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
       "file_type": "code",
-      "norm_label": "dkbce_admin_hooks",
-      "source_file": "admin/class-dkbce-admin-hooks.php",
-      "source_location": "L13"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller",
-      "label": "DKBCE_History_Controller",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": "dkbce_history_controller",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L13"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor",
-      "label": "DKBCE_Retention_Processor",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": "dkbce_retention_processor",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L13"
+      "norm_label": "dkbce_range_query_profiler",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L18"
     },
     {
       "id": "admin_class_dkbce_import_processor_dkbce_import_processor",
@@ -587,18 +587,6 @@
       "source_location": "L368"
     },
     {
-      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_get_instance",
-      "label": ".get_instance()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".get_instance()",
-      "source_file": "admin/class-dkbce-admin-functions.php",
-      "source_location": "L2510"
-    },
-    {
       "id": "admin_class_dkbce_cogs_service_dkbce_cogs_service_calculate",
       "label": ".calculate()",
       "_callable": true,
@@ -935,90 +923,6 @@
       "source_location": "L117"
     },
     {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_capture",
-      "label": ".capture()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".capture()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L82"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_capture_sql",
-      "label": ".capture_sql()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".capture_sql()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L67"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_configure_query",
-      "label": ".configure_query()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".configure_query()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L53"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_construct",
-      "label": ".__construct()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".__construct()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L43"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_execute",
-      "label": ".execute()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".execute()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L106"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_measure",
-      "label": ".measure()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".measure()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L137"
-    },
-    {
-      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_run",
-      "label": ".run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": ".run()",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L170"
-    },
-    {
       "id": "admin_class_dkbce_admin_functions_closure_1",
       "label": "{closure#1}()",
       "_callable": true,
@@ -1149,6 +1053,18 @@
       "norm_label": ".ajax_enable_cogs()",
       "source_file": "admin/class-dkbce-admin-functions.php",
       "source_location": "L852"
+    },
+    {
+      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_ajax_filter_presets",
+      "label": ".ajax_filter_presets()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": ".ajax_filter_presets()",
+      "source_file": "admin/class-dkbce-admin-functions.php",
+      "source_location": "L759"
     },
     {
       "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_ajax_get_products",
@@ -1319,18 +1235,6 @@
       "source_location": "L1253"
     },
     {
-      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_enqueue_assets",
-      "label": ".enqueue_assets()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "DKBCE_Admin_Functions",
-      "file_type": "code",
-      "norm_label": ".enqueue_assets()",
-      "source_file": "admin/class-dkbce-admin-functions.php",
-      "source_location": "L111"
-    },
-    {
       "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_explicit_preview_ids",
       "label": ".explicit_preview_ids()",
       "_callable": true,
@@ -1365,18 +1269,6 @@
       "norm_label": ".format_site_datetime()",
       "source_file": "admin/class-dkbce-admin-functions.php",
       "source_location": "L2407"
-    },
-    {
-      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_get_preferences",
-      "label": ".get_preferences()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "DKBCE_Admin_Functions",
-      "file_type": "code",
-      "norm_label": ".get_preferences()",
-      "source_file": "admin/class-dkbce-admin-functions.php",
-      "source_location": "L712"
     },
     {
       "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_get_validated_request",
@@ -1593,6 +1485,66 @@
       "norm_label": ".write_all()",
       "source_file": "admin/class-dkbce-download-processor.php",
       "source_location": "L159"
+    },
+    {
+      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_all",
+      "label": ".all()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": ".all()",
+      "source_file": "admin/class-dkbce-preset-store.php",
+      "source_location": "L20"
+    },
+    {
+      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_delete",
+      "label": ".delete()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": ".delete()",
+      "source_file": "admin/class-dkbce-preset-store.php",
+      "source_location": "L86"
+    },
+    {
+      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_save",
+      "label": ".save()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": ".save()",
+      "source_file": "admin/class-dkbce-preset-store.php",
+      "source_location": "L44"
+    },
+    {
+      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks_construct",
+      "label": ".__construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".__construct()",
+      "source_file": "admin/class-dkbce-admin-hooks.php",
+      "source_location": "L24"
+    },
+    {
+      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks_get_instance",
+      "label": ".get_instance()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".get_instance()",
+      "source_file": "admin/class-dkbce-admin-hooks.php",
+      "source_location": "L67"
     },
     {
       "id": "admin_class_dkbce_bulk_processor_dkbce_bulk_processor_acquire_operation_lock",
@@ -1859,6 +1811,102 @@
       "source_location": "L475"
     },
     {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup",
+      "label": ".cleanup()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".cleanup()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L57"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup_claim_option",
+      "label": ".cleanup_claim_option()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".cleanup_claim_option()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L169"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup_operation_option",
+      "label": ".cleanup_operation_option()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".cleanup_operation_option()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L111"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_construct",
+      "label": ".__construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".__construct()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L32"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_enqueue_operation_cleanup",
+      "label": ".enqueue_operation_cleanup()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".enqueue_operation_cleanup()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L226"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_is_expired_operation",
+      "label": ".is_expired_operation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".is_expired_operation()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L191"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_retention_seconds",
+      "label": ".retention_seconds()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".retention_seconds()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L25"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_schedule",
+      "label": ".schedule()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": ".schedule()",
+      "source_file": "admin/class-dkbce-retention-processor.php",
+      "source_location": "L42"
+    },
+    {
       "id": "bulk_cogs_editor_for_woocommerce_dkbce_declare_hpos_compatibility",
       "label": "dkbce_declare_hpos_compatibility()",
       "_callable": true,
@@ -1907,16 +1955,28 @@
       "source_location": "L124"
     },
     {
-      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_ajax_filter_presets",
-      "label": ".ajax_filter_presets()",
+      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_enqueue_assets",
+      "label": ".enqueue_assets()",
       "_callable": true,
       "_origin": "ast",
       "community": 15,
       "community_name": "DKBCE_History_Store",
       "file_type": "code",
-      "norm_label": ".ajax_filter_presets()",
+      "norm_label": ".enqueue_assets()",
       "source_file": "admin/class-dkbce-admin-functions.php",
-      "source_location": "L759"
+      "source_location": "L111"
+    },
+    {
+      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_get_preferences",
+      "label": ".get_preferences()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".get_preferences()",
+      "source_file": "admin/class-dkbce-admin-functions.php",
+      "source_location": "L712"
     },
     {
       "id": "admin_class_dkbce_database_installer_dkbce_database_installer_maybe_upgrade",
@@ -1929,6 +1989,162 @@
       "norm_label": ".maybe_upgrade()",
       "source_file": "admin/class-dkbce-database-installer.php",
       "source_location": "L20"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_force_clear",
+      "label": ".ajax_force_clear()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".ajax_force_clear()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L549"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_history",
+      "label": ".ajax_history()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".ajax_history()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L258"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_history_detail",
+      "label": ".ajax_history_detail()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".ajax_history_detail()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L306"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_rollback",
+      "label": ".ajax_rollback()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".ajax_rollback()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L425"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_settings",
+      "label": ".ajax_settings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".ajax_settings()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L592"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_authorize",
+      "label": ".authorize()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".authorize()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L142"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_construct",
+      "label": ".__construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".__construct()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L17"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_filter_summary",
+      "label": ".filter_summary()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".filter_summary()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L210"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_input",
+      "label": ".input()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".input()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L158"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_labels",
+      "label": ".labels()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".labels()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L28"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_operation",
+      "label": ".operation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".operation()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L168"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_start_rollback",
+      "label": ".start_rollback()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".start_rollback()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L456"
+    },
+    {
+      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_summary",
+      "label": ".summary()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": ".summary()",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L184"
     },
     {
       "id": "admin_class_dkbce_history_store_dkbce_history_store_backfill",
@@ -2109,42 +2325,6 @@
       "norm_label": ".users()",
       "source_file": "admin/class-dkbce-history-store.php",
       "source_location": "L61"
-    },
-    {
-      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_all",
-      "label": ".all()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "DKBCE_History_Store",
-      "file_type": "code",
-      "norm_label": ".all()",
-      "source_file": "admin/class-dkbce-preset-store.php",
-      "source_location": "L20"
-    },
-    {
-      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_delete",
-      "label": ".delete()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "DKBCE_History_Store",
-      "file_type": "code",
-      "norm_label": ".delete()",
-      "source_file": "admin/class-dkbce-preset-store.php",
-      "source_location": "L86"
-    },
-    {
-      "id": "admin_class_dkbce_preset_store_dkbce_preset_store_save",
-      "label": ".save()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "DKBCE_History_Store",
-      "file_type": "code",
-      "norm_label": ".save()",
-      "source_file": "admin/class-dkbce-preset-store.php",
-      "source_location": "L44"
     },
     {
       "id": "src_bulk_cogs_editor_actionlabel",
@@ -3311,6 +3491,18 @@
       "source_location": "L798"
     },
     {
+      "id": "admin_class_dkbce_admin_functions_dkbce_admin_functions_get_instance",
+      "label": ".get_instance()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 188,
+      "community_name": "DKBCE_Operation_Store",
+      "file_type": "code",
+      "norm_label": ".get_instance()",
+      "source_file": "admin/class-dkbce-admin-functions.php",
+      "source_location": "L2510"
+    },
+    {
       "id": "admin_class_dkbce_operation_store_dkbce_operation_store_acquire_product_lock",
       "label": ".acquire_product_lock()",
       "_callable": true,
@@ -3791,280 +3983,64 @@
       "source_location": "L115"
     },
     {
-      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks_construct",
-      "label": ".__construct()",
+      "id": "scripts_record_reel_click",
+      "label": "click()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": ".__construct()",
-      "source_file": "admin/class-dkbce-admin-hooks.php",
-      "source_location": "L24"
+      "norm_label": "click()",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L50"
     },
     {
-      "id": "admin_class_dkbce_admin_hooks_dkbce_admin_hooks_get_instance",
-      "label": ".get_instance()",
+      "id": "scripts_record_reel_frame",
+      "label": "frame()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": ".get_instance()",
-      "source_file": "admin/class-dkbce-admin-hooks.php",
-      "source_location": "L67"
+      "norm_label": "frame()",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L36"
     },
     {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_force_clear",
-      "label": ".ajax_force_clear()",
+      "id": "scripts_record_reel_login",
+      "label": "login()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": ".ajax_force_clear()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L549"
+      "norm_label": "login()",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L20"
     },
     {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_history",
-      "label": ".ajax_history()",
+      "id": "scripts_record_reel_pause",
+      "label": "pause()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": ".ajax_history()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L258"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_history_detail",
-      "label": ".ajax_history_detail()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".ajax_history_detail()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L306"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_rollback",
-      "label": ".ajax_rollback()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".ajax_rollback()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L425"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_ajax_settings",
-      "label": ".ajax_settings()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".ajax_settings()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L592"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_authorize",
-      "label": ".authorize()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".authorize()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L142"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_construct",
-      "label": ".__construct()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".__construct()",
-      "source_file": "admin/class-dkbce-history-controller.php",
+      "norm_label": "pause()",
+      "source_file": "scripts/record-reel.mjs",
       "source_location": "L17"
     },
     {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_filter_summary",
-      "label": ".filter_summary()",
+      "id": "scripts_record_reel_ring",
+      "label": "ring()",
       "_callable": true,
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": ".filter_summary()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L210"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_input",
-      "label": ".input()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".input()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L158"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_labels",
-      "label": ".labels()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".labels()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L28"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_operation",
-      "label": ".operation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".operation()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L168"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_start_rollback",
-      "label": ".start_rollback()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".start_rollback()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L456"
-    },
-    {
-      "id": "admin_class_dkbce_history_controller_dkbce_history_controller_summary",
-      "label": ".summary()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".summary()",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L184"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup",
-      "label": ".cleanup()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".cleanup()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L57"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup_claim_option",
-      "label": ".cleanup_claim_option()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".cleanup_claim_option()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L169"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_cleanup_operation_option",
-      "label": ".cleanup_operation_option()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".cleanup_operation_option()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L111"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_construct",
-      "label": ".__construct()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".__construct()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L32"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_enqueue_operation_cleanup",
-      "label": ".enqueue_operation_cleanup()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".enqueue_operation_cleanup()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L226"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_is_expired_operation",
-      "label": ".is_expired_operation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".is_expired_operation()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L191"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_retention_seconds",
-      "label": ".retention_seconds()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".retention_seconds()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L25"
-    },
-    {
-      "id": "admin_class_dkbce_retention_processor_dkbce_retention_processor_schedule",
-      "label": ".schedule()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "DKBCE_History_Controller",
-      "file_type": "code",
-      "norm_label": ".schedule()",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L42"
+      "norm_label": "ring()",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L43"
     },
     {
       "id": "tests_e2e_v1_3_1_spec_ajax",
@@ -4185,6 +4161,126 @@
       "norm_label": "wp()",
       "source_file": "tests/e2e/v1.3.1.spec.cjs",
       "source_location": "L14"
+    },
+    {
+      "id": "scripts_build_reel_asstime",
+      "label": "assTime()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "asstime()",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L36"
+    },
+    {
+      "id": "scripts_build_reel_caption",
+      "label": "caption()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "caption()",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L43"
+    },
+    {
+      "id": "scripts_build_reel_run",
+      "label": "run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "run()",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L25"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_capture",
+      "label": ".capture()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".capture()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L82"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_capture_sql",
+      "label": ".capture_sql()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".capture_sql()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L67"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_configure_query",
+      "label": ".configure_query()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".configure_query()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L53"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_construct",
+      "label": ".__construct()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".__construct()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L43"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_execute",
+      "label": ".execute()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".execute()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L106"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_measure",
+      "label": ".measure()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".measure()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L137"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_run",
+      "label": ".run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": ".run()",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L170"
     },
     {
       "id": "admin_class_dkbce_import_processor_dkbce_import_processor_cleanup",
@@ -4677,7 +4773,7 @@
       "file_type": "code",
       "norm_label": "dependencies",
       "source_file": "package.json",
-      "source_location": "L20"
+      "source_location": "L22"
     },
     {
       "id": "package_dependencies_woocommerce_dependency_extraction_webpack_plugin",
@@ -4688,7 +4784,7 @@
       "file_type": "code",
       "norm_label": "@woocommerce/dependency-extraction-webpack-plugin",
       "source_file": "package.json",
-      "source_location": "L21"
+      "source_location": "L23"
     },
     {
       "id": "package_dependencies_wordpress_scripts",
@@ -4699,7 +4795,7 @@
       "file_type": "code",
       "norm_label": "@wordpress/scripts",
       "source_file": "package.json",
-      "source_location": "L22"
+      "source_location": "L24"
     },
     {
       "id": "package_devdependencies",
@@ -4710,7 +4806,7 @@
       "file_type": "code",
       "norm_label": "devdependencies",
       "source_file": "package.json",
-      "source_location": "L24"
+      "source_location": "L26"
     },
     {
       "id": "package_devdependencies_playwright_cli",
@@ -4721,7 +4817,7 @@
       "file_type": "code",
       "norm_label": "@playwright/cli",
       "source_file": "package.json",
-      "source_location": "L25"
+      "source_location": "L27"
     },
     {
       "id": "package_devdependencies_playwright_test",
@@ -4732,7 +4828,7 @@
       "file_type": "code",
       "norm_label": "@playwright/test",
       "source_file": "package.json",
-      "source_location": "L26"
+      "source_location": "L28"
     },
     {
       "id": "package_name",
@@ -4766,6 +4862,17 @@
       "norm_label": "build",
       "source_file": "package.json",
       "source_location": "L8"
+    },
+    {
+      "id": "package_scripts_build_reel",
+      "label": "build-reel",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "build-reel",
+      "source_file": "package.json",
+      "source_location": "L20"
     },
     {
       "id": "package_scripts_check_engines",
@@ -4854,6 +4961,17 @@
       "norm_label": "phpcs",
       "source_file": "package.json",
       "source_location": "L16"
+    },
+    {
+      "id": "package_scripts_record_reel",
+      "label": "record-reel",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "record-reel",
+      "source_file": "package.json",
+      "source_location": "L19"
     },
     {
       "id": "package_scripts_start",
@@ -4996,7 +5114,7 @@
       "file_type": "concept",
       "norm_label": "@playwright/cli",
       "source_file": "package.json",
-      "source_location": "L25"
+      "source_location": "L27"
     },
     {
       "id": "ref_playwright_test",
@@ -5007,7 +5125,7 @@
       "file_type": "concept",
       "norm_label": "@playwright/test",
       "source_file": "package.json",
-      "source_location": "L26"
+      "source_location": "L28"
     },
     {
       "id": "ref_woocommerce_dependency_extraction_webpack_plugin",
@@ -5018,7 +5136,7 @@
       "file_type": "concept",
       "norm_label": "@woocommerce/dependency-extraction-webpack-plugin",
       "source_file": "package.json",
-      "source_location": "L21"
+      "source_location": "L23"
     },
     {
       "id": "ref_wordpress_scripts",
@@ -5029,7 +5147,7 @@
       "file_type": "concept",
       "norm_label": "@wordpress/scripts",
       "source_file": "package.json",
-      "source_location": "L22"
+      "source_location": "L24"
     },
     {
       "id": "admin_class_dkbce_cogs_service",
@@ -5054,17 +5172,6 @@
       "source_location": "L1"
     },
     {
-      "id": "scripts_class_dkbce_range_query_profiler",
-      "label": "class-dkbce-range-query-profiler.php",
-      "_origin": "ast",
-      "community": 11,
-      "community_name": "DKBCE_COGS_Service",
-      "file_type": "code",
-      "norm_label": "class-dkbce-range-query-profiler.php",
-      "source_file": "scripts/class-dkbce-range-query-profiler.php",
-      "source_location": "L1"
-    },
-    {
       "id": "admin_class_dkbce_admin_functions",
       "label": "class-dkbce-admin-functions.php",
       "_origin": "ast",
@@ -5084,6 +5191,17 @@
       "file_type": "code",
       "norm_label": "class-dkbce-download-processor.php",
       "source_file": "admin/class-dkbce-download-processor.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "admin_class_dkbce_preset_store",
+      "label": "class-dkbce-preset-store.php",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "DKBCE_Admin_Functions",
+      "file_type": "code",
+      "norm_label": "class-dkbce-preset-store.php",
+      "source_file": "admin/class-dkbce-preset-store.php",
       "source_location": "L1"
     },
     {
@@ -5219,6 +5337,17 @@
       "source_location": "L490"
     },
     {
+      "id": "admin_class_dkbce_admin_hooks",
+      "label": "class-dkbce-admin-hooks.php",
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": "class-dkbce-admin-hooks.php",
+      "source_file": "admin/class-dkbce-admin-hooks.php",
+      "source_location": "L1"
+    },
+    {
       "id": "admin_class_dkbce_bulk_processor",
       "label": "class-dkbce-bulk-processor.php",
       "_origin": "ast",
@@ -5227,6 +5356,17 @@
       "file_type": "code",
       "norm_label": "class-dkbce-bulk-processor.php",
       "source_file": "admin/class-dkbce-bulk-processor.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "admin_class_dkbce_retention_processor",
+      "label": "class-dkbce-retention-processor.php",
+      "_origin": "ast",
+      "community": 135,
+      "community_name": "DKBCE_Bulk_Processor",
+      "file_type": "code",
+      "norm_label": "class-dkbce-retention-processor.php",
+      "source_file": "admin/class-dkbce-retention-processor.php",
       "source_location": "L1"
     },
     {
@@ -5362,6 +5502,17 @@
       "source_location": "L1"
     },
     {
+      "id": "admin_class_dkbce_history_controller",
+      "label": "class-dkbce-history-controller.php",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "DKBCE_History_Store",
+      "file_type": "code",
+      "norm_label": "class-dkbce-history-controller.php",
+      "source_file": "admin/class-dkbce-history-controller.php",
+      "source_location": "L1"
+    },
+    {
       "id": "admin_class_dkbce_history_store",
       "label": "class-dkbce-history-store.php",
       "_origin": "ast",
@@ -5370,17 +5521,6 @@
       "file_type": "code",
       "norm_label": "class-dkbce-history-store.php",
       "source_file": "admin/class-dkbce-history-store.php",
-      "source_location": "L1"
-    },
-    {
-      "id": "admin_class_dkbce_preset_store",
-      "label": "class-dkbce-preset-store.php",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "DKBCE_History_Store",
-      "file_type": "code",
-      "norm_label": "class-dkbce-preset-store.php",
-      "source_file": "admin/class-dkbce-preset-store.php",
       "source_location": "L1"
     },
     {
@@ -5685,18 +5825,6 @@
       "source_location": "L417"
     },
     {
-      "id": "readme_background_processing_and_recovery",
-      "label": "Background processing and recovery",
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "Bulk COGS Editor for WooCommerce",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "background processing and recovery",
-      "source_file": "README.md",
-      "source_location": "L423"
-    },
-    {
       "id": "readme_bulk_cogs_editor_for_woocommerce",
       "label": "Bulk COGS Editor for WooCommerce",
       "_origin": "ast",
@@ -5733,28 +5861,16 @@
       "source_location": "L501"
     },
     {
-      "id": "readme_optional_wp_cli_runner",
-      "label": "Optional WP-CLI runner",
+      "id": "readme_record_the_instagram_trial_reel",
+      "label": "Record the Instagram Trial Reel",
       "_origin": "ast",
       "community": 23,
       "community_name": "Bulk COGS Editor for WooCommerce",
       "file_type": "document",
       "node_kind": "heading",
-      "norm_label": "optional wp-cli runner",
+      "norm_label": "record the instagram trial reel",
       "source_file": "README.md",
-      "source_location": "L435"
-    },
-    {
-      "id": "readme_performance",
-      "label": "Performance",
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "Bulk COGS Editor for WooCommerce",
-      "file_type": "document",
-      "node_kind": "heading",
-      "norm_label": "performance",
-      "source_file": "README.md",
-      "source_location": "L447"
+      "source_location": "L521"
     },
     {
       "id": "readme_requirements_and_installation",
@@ -6273,37 +6389,59 @@
       "source_location": "L354"
     },
     {
-      "id": "admin_class_dkbce_admin_hooks",
-      "label": "class-dkbce-admin-hooks.php",
+      "id": "scripts_record_reel",
+      "label": "record-reel.mjs",
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": "class-dkbce-admin-hooks.php",
-      "source_file": "admin/class-dkbce-admin-hooks.php",
+      "norm_label": "record-reel.mjs",
+      "source_file": "scripts/record-reel.mjs",
       "source_location": "L1"
     },
     {
-      "id": "admin_class_dkbce_history_controller",
-      "label": "class-dkbce-history-controller.php",
+      "id": "scripts_record_reel_base",
+      "label": "base",
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": "class-dkbce-history-controller.php",
-      "source_file": "admin/class-dkbce-history-controller.php",
-      "source_location": "L1"
+      "norm_label": "base",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L12"
     },
     {
-      "id": "admin_class_dkbce_retention_processor",
-      "label": "class-dkbce-retention-processor.php",
+      "id": "scripts_record_reel_editor",
+      "label": "editor",
       "_origin": "ast",
       "community": 30,
-      "community_name": "DKBCE_History_Controller",
+      "community_name": "record-reel.mjs",
       "file_type": "code",
-      "norm_label": "class-dkbce-retention-processor.php",
-      "source_file": "admin/class-dkbce-retention-processor.php",
-      "source_location": "L1"
+      "norm_label": "editor",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L13"
+    },
+    {
+      "id": "scripts_record_reel_skus",
+      "label": "skus",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "record-reel.mjs",
+      "file_type": "code",
+      "norm_label": "skus",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L6"
+    },
+    {
+      "id": "scripts_record_reel_viewport",
+      "label": "viewport",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "record-reel.mjs",
+      "file_type": "code",
+      "norm_label": "viewport",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L16"
     },
     {
       "id": "src_cogs_health_notice",
@@ -6578,6 +6716,108 @@
       "norm_label": "bug_report.md",
       "source_file": ".github/ISSUE_TEMPLATE/bug_report.md",
       "source_location": "L1"
+    },
+    {
+      "id": "scripts_build_reel",
+      "label": "build-reel.mjs",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "build-reel.mjs",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L1"
+    },
+    {
+      "id": "scripts_build_reel_input",
+      "label": "input",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "input",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L18"
+    },
+    {
+      "id": "scripts_build_reel_output",
+      "label": "output",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "output",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L19"
+    },
+    {
+      "id": "scripts_build_reel_trim",
+      "label": "trim",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "trim",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L20"
+    },
+    {
+      "id": "scripts_build_reel_values",
+      "label": "{ values }",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "file_type": "code",
+      "norm_label": "{ values }",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L7"
+    },
+    {
+      "id": "scripts_class_dkbce_range_query_profiler",
+      "label": "class-dkbce-range-query-profiler.php",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "DKBCE_Range_Query_Profiler",
+      "file_type": "code",
+      "norm_label": "class-dkbce-range-query-profiler.php",
+      "source_file": "scripts/class-dkbce-range-query-profiler.php",
+      "source_location": "L1"
+    },
+    {
+      "id": "readme_background_processing_and_recovery",
+      "label": "Background processing and recovery",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "Background processing and recovery",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "background processing and recovery",
+      "source_file": "README.md",
+      "source_location": "L423"
+    },
+    {
+      "id": "readme_optional_wp_cli_runner",
+      "label": "Optional WP-CLI runner",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "Background processing and recovery",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "optional wp-cli runner",
+      "source_file": "README.md",
+      "source_location": "L435"
+    },
+    {
+      "id": "readme_performance",
+      "label": "Performance",
+      "_origin": "ast",
+      "community": 37,
+      "community_name": "Background processing and recovery",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "performance",
+      "source_file": "README.md",
+      "source_location": "L447"
     },
     {
       "id": "src_index",
@@ -6960,6 +7200,28 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_anthropic_ai_sdk",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_perf_hooks",
+      "label": "ref_node_perf_hooks",
+      "community": 30,
+      "community_name": "record-reel.mjs",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_perf_hooks",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_node_util",
+      "label": "ref_node_util",
+      "community": 35,
+      "community_name": "build-reel.mjs",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_node_util",
       "source_file": "",
       "type": "external"
     }
@@ -9702,6 +9964,42 @@
       "weight": 1.0
     },
     {
+      "source": "scripts_build_reel_caption",
+      "target": "scripts_build_reel_trim",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel_caption",
+      "target": "scripts_build_reel_asstime",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel_run",
+      "target": "scripts_build_reel_trim",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
       "source": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_measure",
       "target": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_execute",
       "relation": "calls",
@@ -9771,6 +10069,78 @@
       "context": "call",
       "source_file": "scripts/php-quality.py",
       "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_click",
+      "target": "scripts_record_reel_frame",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_click",
+      "target": "scripts_record_reel_ring",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_click",
+      "target": "scripts_record_reel_click",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L53",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_click",
+      "target": "scripts_record_reel_pause",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_frame",
+      "target": "scripts_record_reel_pause",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel_login",
+      "target": "scripts_record_reel_click",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -14414,7 +14784,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "package.json",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -14426,7 +14796,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "package.json",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -14438,7 +14808,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -14450,7 +14820,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -14598,6 +14968,66 @@
       "weight": 1.0
     },
     {
+      "source": "scripts_build_reel",
+      "target": "ref_node_child_process",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "ref_node_os",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "ref_node_path",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "ref_node_util",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
       "source": "scripts_php_quality",
       "target": "pathlib",
       "relation": "imports_from",
@@ -14607,6 +15037,42 @@
       "context": "import",
       "source_file": "scripts/php-quality.py",
       "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "ref_node_fs",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "ref_node_perf_hooks",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L3",
       "weight": 1.0
     },
     {
@@ -15275,7 +15741,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -15286,7 +15752,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -15319,7 +15785,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -15330,7 +15796,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0
     },
     {
@@ -15341,7 +15807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
@@ -15352,7 +15818,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -15452,6 +15918,28 @@
       "confidence_score": 1.0,
       "source_file": "package.json",
       "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_record_reel",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_build_reel",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "package.json",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -15793,6 +16281,17 @@
       "confidence_score": 1.0,
       "source_file": "README.md",
       "source_location": "L501",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_bulk_cogs_editor_for_woocommerce",
+      "target": "readme_record_the_instagram_trial_reel",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L521",
       "weight": 1.0
     },
     {
@@ -16335,6 +16834,83 @@
       "weight": 1.0
     },
     {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_input",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_output",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_trim",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_run",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_asstime",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_caption",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_build_reel",
+      "target": "scripts_build_reel_values",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/build-reel.mjs",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
       "source": "scripts_class_dkbce_range_query_profiler",
       "target": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler",
       "relation": "contains",
@@ -16387,6 +16963,105 @@
       "confidence_score": 1.0,
       "source_file": "scripts/php-quality.py",
       "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_base",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_editor",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_viewport",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_pause",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_login",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_frame",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L36",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_ring",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_click",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "scripts_record_reel",
+      "target": "scripts_record_reel_skus",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scripts/record-reel.mjs",
+      "source_location": "L6",
       "weight": 1.0
     },
     {
@@ -21340,5 +22015,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "aee62eb46f1d346bde410b9950a482ef83952514"
+  "built_at_commit": "527d9f084364e6faeaeb672c4932238a04b5f36a"
 }

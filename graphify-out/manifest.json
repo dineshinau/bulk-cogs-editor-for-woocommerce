@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796674665.0127397,
-    "seen": 1796674686.535203,
-    "ast_hash": "4f9aa0dced8eeeac1d522f27a2350aa5",
+    "mtime": 1797436895.0535388,
+    "seen": 1797436921.5467062,
+    "ast_hash": "195f81f6067023eb3bc66cdb8ae69914",
     "semantic_hash": ""
   },
   "scripts/class-dkbce-range-query-profiler.php": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795681278.607682,
-    "seen": 1796674486.8261495,
-    "ast_hash": "9d2ef437f29c25a22aa616fea572e604",
+    "mtime": 1797436895.0664337,
+    "seen": 1797436921.5469878,
+    "ast_hash": "2771f697005f9af6e8f1458aa7e5dd7a",
     "semantic_hash": ""
   },
   "changelog.txt": {
@@ -579,6 +579,18 @@
     "mtime": 1796675562.5581245,
     "seen": 1796720128.3698835,
     "ast_hash": "9f6ebb402fc5f7c6a3c2155c4761c1cd",
+    "semantic_hash": ""
+  },
+  "scripts/build-reel.mjs": {
+    "mtime": 1797436894.7715292,
+    "seen": 1797436921.5467994,
+    "ast_hash": "f5a02182d5ab606c171d3c1fb12ca033",
+    "semantic_hash": ""
+  },
+  "scripts/record-reel.mjs": {
+    "mtime": 1797436915.4354622,
+    "seen": 1797436921.5468118,
+    "ast_hash": "8260efd64b529c4b84e5be194d4cda17",
     "semantic_hash": ""
   }
 }
