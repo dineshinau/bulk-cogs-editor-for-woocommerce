@@ -4172,7 +4172,7 @@
       "file_type": "code",
       "norm_label": "asstime()",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L42"
+      "source_location": "L50"
     },
     {
       "id": "scripts_build_reel_caption",
@@ -4184,7 +4184,7 @@
       "file_type": "code",
       "norm_label": "caption()",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L49"
+      "source_location": "L57"
     },
     {
       "id": "scripts_build_reel_run",
@@ -4196,7 +4196,7 @@
       "file_type": "code",
       "norm_label": "run()",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L31"
+      "source_location": "L36"
     },
     {
       "id": "scripts_class_dkbce_range_query_profiler_dkbce_range_query_profiler_capture",
@@ -6737,7 +6737,7 @@
       "file_type": "code",
       "norm_label": "input",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L24"
+      "source_location": "L29"
     },
     {
       "id": "scripts_build_reel_output",
@@ -6748,7 +6748,7 @@
       "file_type": "code",
       "norm_label": "output",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L25"
+      "source_location": "L30"
     },
     {
       "id": "scripts_build_reel_trim",
@@ -6759,7 +6759,7 @@
       "file_type": "code",
       "norm_label": "trim",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L26"
+      "source_location": "L31"
     },
     {
       "id": "scripts_build_reel_values",
@@ -9974,7 +9974,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L50",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -9986,7 +9986,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L57",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -9998,7 +9998,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L37",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -16843,7 +16843,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L24",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -16854,7 +16854,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L25",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -16865,7 +16865,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L26",
+      "source_location": "L31",
       "weight": 1.0
     },
     {
@@ -16876,7 +16876,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L31",
+      "source_location": "L36",
       "weight": 1.0
     },
     {
@@ -16887,7 +16887,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L42",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -16898,7 +16898,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "scripts/build-reel.mjs",
-      "source_location": "L49",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -22017,5 +22017,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "97ba0441d9e59679527e25588c41702b7fbe1578"
+  "built_at_commit": "b395c995a104c56f8a22984b0f8c9a7cf7902eb2"
 }

@@ -530,6 +530,12 @@ demo products before recording another take.
 
 Install Node.js 22 or newer and put `ffmpeg` (with libx264 and libass) and
 `ffprobe` on your PATH. Install DejaVu Sans for the caption font.
+If the binaries are outside your PATH, set `FFMPEG` and `FFPROBE` to their
+absolute executable paths in `.env`. Set `REEL_VOICEOVER` in the same file
+to reuse a local narration track.
+For the default narration, install `edge-tts` (for example, with
+`pipx install edge-tts`). The build uses the same English voice as the
+previous YouTube Short and needs internet access to synthesize the narration.
 
 ```sh
 npm ci
@@ -547,15 +553,21 @@ a saved raw video.
 
 The recording is screen-only. Playwright signs in before starting capture and
 keeps the session state in memory. The build uses the latest successful capture
-and skips the setup frames before the product table. It writes the silent
-1080×1920 MP4 to `recordings/bulk-cogs-trial-reel-v1.mp4`. Queue latency can
-extend the take beyond 22 seconds.
+and skips the setup frames before the product table. It adds a voiceover to
+the 1080×1920 MP4 at `recordings/bulk-cogs-trial-reel-v1.mp4`. Run
+`npm run build-reel` again to add narration to an existing capture. Queue
+latency can extend the take beyond 22 seconds.
 
 ```sh
 npm run build-reel -- --no-captions
 npm run build-reel -- --hook "Your opening line" --cta "Your closing line"
+npm run build-reel -- --voiceover /path/to/narration.mp3
+npm run build-reel -- --no-voiceover
 npm run build-reel -- --input recordings/raw/example.webm --trim 0.75
 ```
+
+`--hook` and `--cta` change the overlay text. Use `--voiceover` to supply
+matching narration when changing the spoken copy.
 
 Each build replaces the output MP4. Raw recordings, local credentials, and the
 MP4 are ignored by Git.

@@ -9,10 +9,15 @@ const { values } = parseArgs( {
 		hook: { type: 'string', default: 'Still updating WooCommerce product costs one by one?' },
 		cta: { type: 'string', default: 'Free on WordPress.org — comment COGS' },
 		'no-captions': { type: 'boolean' },
+		'no-voiceover': { type: 'boolean' },
+		voiceover: { type: 'string' },
 		input: { type: 'string' },
 		trim: { type: 'string' },
 	},
 } );
+if ( values.voiceover && values[ 'no-voiceover' ] ) {
+	throw new Error( 'Choose either --voiceover or --no-voiceover.' );
+}
 const latest = values.input ? { rawFile: values.input, trim: 0 } :
 	JSON.parse( await readFile( './recordings/raw/latest.json', 'utf8' ).catch( ( error ) => {
 		if ( error.code === 'ENOENT' ) {
@@ -30,6 +35,9 @@ if ( ! Number.isFinite( trim ) || trim < 0 || input === output ) {
 
 function run( command, args, options ) {
 	const result = spawnSync( command, args, { encoding: 'utf8', ...options } );
+	if ( result.error?.code === 'ENOENT' ) {
+		throw new Error( `Cannot find "${ command }". Put ffmpeg and ffprobe on PATH or set FFMPEG and FFPROBE to absolute executable paths in .env.`, { cause: result.error } );
+	}
 	if ( result.error ) {
 		throw result.error;
 	}
@@ -73,6 +81,34 @@ if ( ! Number.isFinite( seconds ) || seconds <= 0 || ( ! values[ 'no-captions' ]
 
 const work = await mkdtemp( join( tmpdir(), 'bulk-cogs-reel-' ) );
 try {
+	const audioArgs = [];
+	const audioOutput = [ '-an' ];
+	if ( ! values[ 'no-voiceover' ] ) {
+		const configuredVoiceover = values.voiceover || process.env.REEL_VOICEOVER;
+		const voiceover = configuredVoiceover ? resolve( configuredVoiceover ) : join( work, 'voiceover.mp3' );
+		if ( voiceover === output ) {
+			throw new Error( 'Provide a voiceover file separate from the output video.' );
+		}
+		if ( ! configuredVoiceover ) {
+			const narration = 'Still updating WooCommerce product costs one by one? Select your products, enter the new cost, and preview the changes. Apply them in bulk, with rollback available. Get Bulk COGS Editor free on WordPress dot org. Comment COGS.';
+			try {
+				run( process.env.EDGE_TTS || 'edge-tts', [
+					'--voice', 'en-IN-NeerjaNeural', '--rate=+8%', '--text', narration, '--write-media', voiceover,
+				] );
+			} catch ( error ) {
+				throw new Error( 'Voiceover generation failed. Install edge-tts and check your internet connection, supply --voiceover with an audio file, or use --no-voiceover for a silent export.', { cause: error } );
+			}
+		}
+		const audioSeconds = Number( run( process.env.FFPROBE || 'ffprobe', [
+			'-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'default=nw=1:nk=1', voiceover,
+		] ).trim() );
+		if ( ! Number.isFinite( audioSeconds ) || audioSeconds <= 0 ) {
+			throw new Error( 'The voiceover must contain a playable audio stream with a known duration.' );
+		}
+		const tempo = Math.max( 1, audioSeconds / ( seconds * 0.98 ) );
+		audioArgs.push( '-i', voiceover );
+		audioOutput.splice( 0, 1, '-map', '1:a:0', '-af', `atempo=${ tempo },apad`, '-c:a', 'aac', '-b:a', '128k', '-shortest' );
+	}
 	const filters = [ 'scale=1080:1920:force_original_aspect_ratio=decrease', 'pad=1080:1920:(ow-iw)/2:(oh-ih)/2', 'setsar=1', 'fps=30' ];
 	if ( ! values[ 'no-captions' ] ) {
 		await writeFile( join( work, 'captions.ass' ), `[Script Info]
@@ -96,7 +132,7 @@ ${ caption( values.cta, seconds - 3.5, seconds + 0.04, 1420 ) }
 	}
 	run( process.env.FFMPEG || 'ffmpeg', [
 		'-hide_banner', '-loglevel', 'error', '-y', '-ss', String( trim ), '-i', input,
-		'-map', '0:v:0', '-an', '-vf', filters.join( ',' ), '-c:v', 'libx264',
+		...audioArgs, '-map', '0:v:0', ...audioOutput, '-vf', filters.join( ',' ), '-c:v', 'libx264',
 		'-pix_fmt', 'yuv420p', '-movflags', '+faststart', output,
 	], { cwd: work } );
 } finally {

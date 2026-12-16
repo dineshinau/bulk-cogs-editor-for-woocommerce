@@ -17,7 +17,7 @@
             "make-pot": "php -d xdebug.max_nesting_level=512 $(which wp) i18n make-pot --exclude=\"node_modules/,languages/,.gitignore,.gitmodules,.gulpfile.js,.git,.webpack.config.js,package,json,package-lock.json,phpcs.xml,phpmd.xml,license.txt,readme.txt,assets/\" --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/dineshinau/bulk-cogs-editor-for-woocommerce/issues/\", \"language-team\":\"LANGUAGE <EMAIL@ADDRESS>\"}' . languages/bulk-cogs-editor-for-woocommerce.pot",
             "zip": "rm -f $npm_package_name.zip && npm run make-pot && mkdir -p $npm_package_name && cp -r admin/ assets/ languages/ index.php readme.txt $npm_package_name.php $npm_package_name && zip -r $npm_package_name.zip $npm_package_name && rm -r $npm_package_name",
             "record-reel": "node --env-file-if-exists=.env scripts/record-reel.mjs",
-            "build-reel": "node scripts/build-reel.mjs"
+            "build-reel": "node --env-file-if-exists=.env scripts/build-reel.mjs"
       },
       "dependencies": {
             "@woocommerce/dependency-extraction-webpack-plugin": "^5.1.0",
