@@ -522,8 +522,9 @@ The 30 screenshots follow the version **1.3.0** workflow. New admin captures use
 
 Use a disposable English-language WordPress site with WooCommerce COGS enabled,
 this plugin active, and Action Scheduler running. Create two simple products
-whose names contain a shared search term, with distinct SKUs and empty or
-outdated costs. The search must return exactly those two products. Recording
+with distinct SKUs and empty or outdated costs. By default, the recorder
+searches for both SKUs. An optional shared search term in `REEL_SEARCH`
+must return exactly those two products. Recording
 applies a real fixed cost update and retains the rollback history. Reset the
 demo products before recording another take.
 
@@ -534,10 +535,15 @@ Install Node.js 22 or newer and put `ffmpeg` (with libx264 and libass) and
 npm ci
 npx playwright install chromium
 cp .env.example .env
-# Fill in the staging URL, credentials, search term, SKUs, and new cost in .env.
+# Fill in the staging URL, credentials, SKUs, and new cost in .env.
 npm run record-reel
 npm run build-reel
 ```
+
+If Chromium reports a certificate error for a trusted local HTTPS site, add
+`REEL_IGNORE_HTTPS_ERRORS=1` to `.env` and rerun the recorder. Certificate
+verification is enabled by default. Run the build after the recorder reports
+a saved raw video.
 
 The recording is screen-only. Playwright signs in before starting capture and
 keeps the session state in memory. The build uses the latest successful capture

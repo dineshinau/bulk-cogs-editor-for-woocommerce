@@ -14,7 +14,13 @@ const { values } = parseArgs( {
 	},
 } );
 const latest = values.input ? { rawFile: values.input, trim: 0 } :
-	JSON.parse( await readFile( './recordings/raw/latest.json', 'utf8' ) );
+	JSON.parse( await readFile( './recordings/raw/latest.json', 'utf8' ).catch( ( error ) => {
+		if ( error.code === 'ENOENT' ) {
+			console.error( 'No completed recording found. Run npm run record-reel successfully first, or pass --input with an existing video.' );
+			process.exit( 1 );
+		}
+		throw error;
+	} ) );
 const input = resolve( latest.rawFile );
 const output = resolve( './recordings/bulk-cogs-trial-reel-v1.mp4' );
 const trim = Number( values.trim ?? latest.trim );

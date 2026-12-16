@@ -1,12 +1,13 @@
 import { expect, chromium } from '@playwright/test';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 
 const { WP_URL, WP_USER, WP_PASS, REEL_SEARCH, REEL_SKUS, REEL_COST = '12.50' } = process.env;
 const skus = ( REEL_SKUS ?? '' ).split( ',' ).map( ( sku ) => sku.trim() ).filter( Boolean );
-if ( ! WP_URL || ! WP_USER || ! WP_PASS || ! REEL_SEARCH?.trim() || skus.length !== 2 ||
+const searchTerm = REEL_SEARCH?.trim() || skus.join( ' OR ' );
+if ( ! WP_URL || ! WP_USER || ! WP_PASS || skus.length !== 2 || searchTerm.length > 100 ||
 	new Set( skus ).size !== 2 || ! /^\d+(\.\d+)?$/.test( REEL_COST ) || ! Number.isFinite( Number( REEL_COST ) ) || Number( REEL_COST ) <= 0 ) {
-	throw new Error( 'Set WP_URL, WP_USER, WP_PASS, REEL_SEARCH, two distinct REEL_SKUS and a positive REEL_COST (see .env.example).' );
+	throw new Error( 'Set WP_URL, WP_USER, WP_PASS, two distinct REEL_SKUS and a positive REEL_COST. The search must be at most 100 characters (see .env.example).' );
 }
 
 const base = new URL( WP_URL.endsWith( '/' ) ? WP_URL : WP_URL + '/' );
@@ -15,10 +16,11 @@ const rawDir = './recordings/raw';
 const manifest = rawDir + '/latest.json';
 const viewport = { width: 540, height: 960 };
 const pause = ( ms ) => new Promise( ( resolve ) => setTimeout( resolve, ms ) );
+const ignoreHTTPSErrors = process.env.REEL_IGNORE_HTTPS_ERRORS === '1';
 const browser = await chromium.launch();
 
 async function login() {
-	const context = await browser.newContext();
+	const context = await browser.newContext( { ignoreHTTPSErrors } );
 	try {
 		const page = await context.newPage();
 		await page.goto( new URL( 'wp-login.php', base ).href );
@@ -57,9 +59,9 @@ async function click( locator ) {
 try {
 	const storageState = await login();
 	await mkdir( rawDir, { recursive: true } );
-	await rm( manifest, { force: true } );
 	const context = await browser.newContext( {
 		storageState,
+		ignoreHTTPSErrors,
 		viewport,
 		deviceScaleFactor: 2,
 		recordVideo: { dir: rawDir, size: { width: 1080, height: 1920 } },
@@ -95,9 +97,20 @@ try {
 			.reel-ring { outline: 3px solid #2271b1 !important; outline-offset: 3px; }
 		` } );
 		const search = page.locator( '#dkbce-search' );
-		await search.fill( REEL_SEARCH );
+		await search.fill( searchTerm );
 		await page.locator( '#dkbce-filter-panel > summary' ).click();
-		await find.click();
+		const [ searchResponse ] = await Promise.all( [
+			page.waitForResponse( ( response ) => new URL( response.url() ).pathname.endsWith( '/wp-admin/admin-ajax.php' ) &&
+				response.request().postData()?.includes( 'dkbce_get_products' ) ),
+			find.click(),
+		] );
+		const result = await searchResponse.json();
+		if ( ! result.success ) {
+			throw new Error( result.data?.message || 'WordPress could not search for demo products.' );
+		}
+		if ( result.data.count !== 2 ) {
+			throw new Error( `WooCommerce found ${ result.data.count } products for "${ searchTerm }". Set REEL_SKUS to two demo SKUs and leave REEL_SEARCH blank to search both automatically.` );
+		}
 		const table = page.locator( '#dkbce-preview-content .dkbce-preview-table' );
 		const rows = table.locator( 'tbody tr' );
 		await expect( rows ).toHaveCount( 2, { timeout: 15000 } );
@@ -154,6 +167,13 @@ try {
 	const trim = ( readyAt - startedAt ) / 1000 + 0.2;
 	await writeFile( manifest, JSON.stringify( { rawFile, trim }, null, 2 ) + '\n' );
 	console.log( 'Raw recording saved to ' + rawFile );
+} catch ( error ) {
+	if ( ! ignoreHTTPSErrors && /net::ERR_CERT_/.test( error.message ) ) {
+		console.error( 'Chromium could not verify the WordPress HTTPS certificate. Trust the site certificate, or set REEL_IGNORE_HTTPS_ERRORS=1 for your trusted local demo site.' );
+		process.exitCode = 1;
+	} else {
+		throw error;
+	}
 } finally {
 	await browser.close();
 }
