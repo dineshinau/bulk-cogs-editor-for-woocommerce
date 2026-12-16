@@ -144,12 +144,13 @@ try {
 		await click( page.locator( '#dkbce-confirm-apply' ) );
 		await operation.waitFor( { state: 'visible' } );
 		await frame( operation );
-		await expect( operation ).toContainText( /\b2 products updated\b/, { timeout: 60000 } );
+		await expect( operation.locator( ':scope > p' ).filter( { hasText: /^2 products updated\b/ } ) )
+			.toBeVisible( { timeout: 60000 } );
 		await frame( operation );
 		await pause( 700 );
 		await click( operation.getByRole( 'button', { name: 'View changed products', exact: true } ) );
 		const history = page.locator( '#dkbce-history' );
-		const review = history.getByRole( 'button', { name: 'Review changes', exact: true } );
+		const review = history.getByRole( 'button', { name: 'Review rollback', exact: true } );
 		await click( review );
 		const rollback = history.locator( '.dkbce-rollback-confirm' );
 		await frame( rollback );
