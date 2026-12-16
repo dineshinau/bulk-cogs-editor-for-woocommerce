@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 const { values } = parseArgs( {
 	options: {
 		hook: { type: 'string', default: 'Still updating WooCommerce product costs one by one?' },
-		cta: { type: 'string', default: 'Free on WordPress.org — comment COGS' },
+		cta: { type: 'string', default: 'Comment COGS to get the link in your DM. Thank you' },
 		'no-captions': { type: 'boolean' },
 		'no-voiceover': { type: 'boolean' },
 		voiceover: { type: 'string' },
@@ -99,7 +99,7 @@ try {
 			throw new Error( 'Provide a voiceover file separate from the output video.' );
 		}
 		if ( ! configuredVoiceover ) {
-			const narration = 'Still updating WooCommerce product costs one by one? Select your products, enter the new cost, and preview the changes. Apply them in bulk, with rollback available. Get Bulk COGS Editor free on WordPress dot org. Comment COGS.';
+			const narration = 'Still updating WooCommerce product costs one by one? Select your products, enter the new cost, and preview the changes. Apply them in bulk, with rollback available. Comment COGS to get the link in your DM. Thank you.';
 			try {
 				run( process.env.EDGE_TTS || 'edge-tts', [
 					'--voice', 'en-IN-NeerjaNeural', '--rate=+8%', '--text', narration, '--write-media', voiceover,
