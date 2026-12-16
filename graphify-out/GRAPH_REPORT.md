@@ -1,7 +1,7 @@
 # Graph Report - bulk-cogs-editor-for-woocommerce  (2026-12-16)
 
 ## Corpus Check
-- 64 files · ~113,729 words
+- 64 files · ~113,876 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 36 file(s) not represented in the graph (top: .log 17, .csv 13, (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b395c995`
+- Built from commit: `396ea8ef`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

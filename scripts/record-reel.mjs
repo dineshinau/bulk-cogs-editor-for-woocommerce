@@ -64,7 +64,7 @@ try {
 		ignoreHTTPSErrors,
 		viewport,
 		deviceScaleFactor: 2,
-		recordVideo: { dir: rawDir, size: { width: 1080, height: 1920 } },
+		recordVideo: { dir: rawDir, size: viewport },
 	} );
 	let video;
 	let readyAt;

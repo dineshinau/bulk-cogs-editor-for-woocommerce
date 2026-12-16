@@ -566,6 +566,11 @@ npm run build-reel -- --no-voiceover
 npm run build-reel -- --input recordings/raw/example.webm --trim 0.75
 ```
 
+For an older capture with the admin screen in the top-left quarter, add
+`--crop-viewport`. To remove time spent waiting on the worker, pass
+`--cut-wait 10.5,38.1` with the start and end times measured after the
+initial trim. Review those times for each take.
+
 `--hook` and `--cta` change the overlay text. Use `--voiceover` to supply
 matching narration when changing the spoken copy.
 

@@ -13,6 +13,8 @@ const { values } = parseArgs( {
 		voiceover: { type: 'string' },
 		input: { type: 'string' },
 		trim: { type: 'string' },
+		'crop-viewport': { type: 'boolean' },
+		'cut-wait': { type: 'string' },
 	},
 } );
 if ( values.voiceover && values[ 'no-voiceover' ] ) {
@@ -72,9 +74,16 @@ function caption( value, start, end, centerY ) {
 	].join( '\n' );
 }
 
-const seconds = Number( run( process.env.FFPROBE || 'ffprobe', [
+const captureSeconds = Number( run( process.env.FFPROBE || 'ffprobe', [
 	'-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', input,
 ] ).trim() ) - trim;
+const wait = values[ 'cut-wait' ];
+const [ waitStart, waitEnd ] = wait ? wait.split( ',' ).map( Number ) : [ 0, 0 ];
+if ( wait !== undefined && ( ! /^\d+(\.\d+)?,\d+(\.\d+)?$/.test( wait ) ||
+	waitStart >= waitEnd || waitEnd >= captureSeconds ) ) {
+	throw new Error( 'Use --cut-wait START,END in seconds after trimming, within the capture.' );
+}
+const seconds = captureSeconds - ( waitEnd - waitStart );
 if ( ! Number.isFinite( seconds ) || seconds <= 0 || ( ! values[ 'no-captions' ] && seconds < 7 ) ) {
 	throw new Error( 'The input after trimming must be playable and at least 7 seconds long for two captions.' );
 }
@@ -105,11 +114,19 @@ try {
 		if ( ! Number.isFinite( audioSeconds ) || audioSeconds <= 0 ) {
 			throw new Error( 'The voiceover must contain a playable audio stream with a known duration.' );
 		}
-		const tempo = Math.max( 1, audioSeconds / ( seconds * 0.98 ) );
+		const tempo = Math.max( 0.85, audioSeconds / ( seconds * 0.98 ) );
 		audioArgs.push( '-i', voiceover );
-		audioOutput.splice( 0, 1, '-map', '1:a:0', '-af', `atempo=${ tempo },apad`, '-c:a', 'aac', '-b:a', '128k', '-shortest' );
+		audioOutput.splice( 0, 1, '-map', '1:a:0', '-af',
+			`atempo=${ tempo },loudnorm=I=-16:TP=-1.5:LRA=7:dual_mono=true,apad`,
+			'-ac', '2', '-ar', '48000', '-c:a', 'aac', '-b:a', '128k', '-shortest' );
 	}
 	const filters = [ 'scale=1080:1920:force_original_aspect_ratio=decrease', 'pad=1080:1920:(ow-iw)/2:(oh-ih)/2', 'setsar=1', 'fps=30' ];
+	if ( values[ 'crop-viewport' ] ) {
+		filters.unshift( 'crop=540:960:0:0' );
+	}
+	if ( wait ) {
+		filters.push( `select='lt(t,${ waitStart })+gte(t,${ waitEnd })'`, 'setpts=N/(30*TB)' );
+	}
 	if ( ! values[ 'no-captions' ] ) {
 		await writeFile( join( work, 'captions.ass' ), `[Script Info]
 ScriptType: v4.00+
