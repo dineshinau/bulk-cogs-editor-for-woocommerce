@@ -517,3 +517,39 @@ Use the repository’s [project instructions](AGENTS.md) for contribution conven
 - [Performance discussion](https://github.com/dineshinau/bulk-cogs-editor-for-woocommerce/discussions/12)
 
 The 30 screenshots follow the version **1.3.0** workflow. New admin captures use the **wpdev** development store, the default WordPress color scheme, and a collapsed sidebar. Screenshots 15–16 preserve the original version **1.2.0** spreadsheet examples unchanged. Product data and results are illustrative; progress screenshots show an actual 1,000-product operation, and the rollback example shows an earlier restoration. Licensed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html).
+
+## Record the Instagram Trial Reel
+
+Use a disposable English-language WordPress site with WooCommerce COGS enabled,
+this plugin active, and Action Scheduler running. Create two simple products
+whose names contain a shared search term, with distinct SKUs and empty or
+outdated costs. The search must return exactly those two products. Recording
+applies a real fixed cost update and retains the rollback history. Reset the
+demo products before recording another take.
+
+Install Node.js 22 or newer and put `ffmpeg` (with libx264 and libass) and
+`ffprobe` on your PATH. Install DejaVu Sans for the caption font.
+
+```sh
+npm ci
+npx playwright install chromium
+cp .env.example .env
+# Fill in the staging URL, credentials, search term, SKUs, and new cost in .env.
+npm run record-reel
+npm run build-reel
+```
+
+The recording is screen-only. Playwright signs in before starting capture and
+keeps the session state in memory. The build uses the latest successful capture
+and skips the setup frames before the product table. It writes the silent
+1080×1920 MP4 to `recordings/bulk-cogs-trial-reel-v1.mp4`. Queue latency can
+extend the take beyond 22 seconds.
+
+```sh
+npm run build-reel -- --no-captions
+npm run build-reel -- --hook "Your opening line" --cta "Your closing line"
+npm run build-reel -- --input recordings/raw/example.webm --trim 0.75
+```
+
+Each build replaces the output MP4. Raw recordings, local credentials, and the
+MP4 are ignored by Git.

@@ -43,3 +43,7 @@ Thumbs.db
 
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Local reel credentials and captures
+/.env
+/recordings/
