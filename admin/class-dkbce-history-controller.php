@@ -47,7 +47,7 @@ class DKBCE_History_Controller {
 			'skipConfirm'         => __( 'I understand that rollback restores original costs and skips products whose costs changed afterward.', 'bulk-cogs-editor-for-woocommerce' ),
 			'healthNotice'        => __( 'COGS health notice', 'bulk-cogs-editor-for-woocommerce' ),
 			'healthPlugin'        => __( 'Only on Bulk COGS Editor', 'bulk-cogs-editor-for-woocommerce' ),
-			'healthSite'          => __( 'Site wide (all admin screens)', 'bulk-cogs-editor-for-woocommerce' ),
+			'healthSite'          => __( 'Site-wide (all admin screens)', 'bulk-cogs-editor-for-woocommerce' ),
 			'healthHelp'          => __( 'Checks published products and variations in the background. Counts are cached for one hour. Missing costs take priority over costs above the current selling price. Dismissal lasts one hour.', 'bulk-cogs-editor-for-woocommerce' ),
 			'settings'            => __( 'Settings', 'bulk-cogs-editor-for-woocommerce' ),
 			'retention'           => __( 'History retention', 'bulk-cogs-editor-for-woocommerce' ),

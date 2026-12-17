@@ -368,7 +368,7 @@ class DKBCE_Admin_Functions {
 					'matchActionHelp'     => __( 'Choose an action and value in Step 2 to preview changes below.', 'bulk-cogs-editor-for-woocommerce' ),
 					'matchPreviewHelp'    => __( 'Review changes in the table below before applying.', 'bulk-cogs-editor-for-woocommerce' ),
 					/* translators: 1: number of preview rows, 2: total matching products. */
-					'showing'             => __( 'Showing first %1$d of %2$d matching products.', 'bulk-cogs-editor-for-woocommerce' ),
+					'showing'             => __( 'Showing the first %1$d of %2$d matching products.', 'bulk-cogs-editor-for-woocommerce' ),
 					'allShown'            => __( 'All matching products are shown.', 'bulk-cogs-editor-for-woocommerce' ),
 					'noName'              => __( '(no name)', 'bulk-cogs-editor-for-woocommerce' ),
 					'skipped'             => __( 'Skipped', 'bulk-cogs-editor-for-woocommerce' ),
@@ -402,7 +402,7 @@ class DKBCE_Admin_Functions {
 					'remainingTime'       => __( 'Approx. time remaining: %s', 'bulk-cogs-editor-for-woocommerce' ),
 					/* translators: 1: number of days, 2: hours, minutes, and seconds. */
 					'durationDays'        => __( '%1$s d %2$s', 'bulk-cogs-editor-for-woocommerce' ),
-					'estimateUnavailable' => __( 'Calcaulating', 'bulk-cogs-editor-for-woocommerce' ),
+					'estimateUnavailable' => __( 'Calculating', 'bulk-cogs-editor-for-woocommerce' ),
 					'estimatingTime'      => __( 'Calculating…', 'bulk-cogs-editor-for-woocommerce' ),
 					'cancelOperation'     => __( 'Stop remaining updates', 'bulk-cogs-editor-for-woocommerce' ),
 					'confirmCancel'       => __( 'Any changes already made will remain.', 'bulk-cogs-editor-for-woocommerce' ),
@@ -1673,7 +1673,7 @@ class DKBCE_Admin_Functions {
 		$this->lock_preview( $token );
 		$preview = get_transient( 'dkbce_preview_' . $token );
 		if ( ! preg_match( '/\A[0-9a-f-]{36}\z/i', $token ) || ! is_array( $preview ) || get_current_user_id() !== (int) $preview['user_id'] ) {
-			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes.', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
 		}
 		if ( ! $page_size ) {
 			$page_size = (int) $preview['page_size'];
@@ -2038,7 +2038,7 @@ class DKBCE_Admin_Functions {
 		$preview = get_transient( 'dkbce_preview_' . $token );
 
 		if ( ! preg_match( '/\A[0-9a-f-]{36}\z/i', $token ) || ! is_array( $preview ) || get_current_user_id() !== (int) $preview['user_id'] ) {
-			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes.', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
 		}
 
 		if ( 'browse' === $preview['operation']['action'] ) {
@@ -2359,7 +2359,7 @@ class DKBCE_Admin_Functions {
 		$this->lock_preview( $token );
 		$preview = get_transient( 'dkbce_preview_' . $token );
 		if ( ! preg_match( '/\A[0-9a-f-]{36}\z/i', $token ) || ! is_array( $preview ) || get_current_user_id() !== (int) $preview['user_id'] ) {
-			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Your preview has expired. Please update a filter or action in Step 1 or Step 2 to refresh the preview before applying your changes.', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
 		}
 		if ( ! empty( $preview['operation']['source_id'] ) ) {
 			wp_send_json_error( array( 'message' => __( 'Choose import products using the preview checkboxes.', 'bulk-cogs-editor-for-woocommerce' ) ), 400 );
